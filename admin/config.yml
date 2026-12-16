@@ -1,0 +1,298 @@
+site_url: https://boyum.vip
+display_url: https://boyum.vip
+
+backend:
+  name: turbo-github
+  turbo_site_id: REPLACE_WITH_TURBO_SITE_ID
+  branch: main
+
+media_folder: assets/img/uploads
+public_folder: assets/img/uploads
+
+collections:
+  - name: projects
+    label: 全案作品
+    files:
+      - label: 作品数据
+        name: data
+        file: assets/data/projects.json
+        fields:
+          - label: 作品列表
+            name: projects
+            widget: list
+            summary: '{{fields.name}} / {{fields.name_en}}'
+            fields:
+              - label: 作品 ID
+                name: id
+                widget: string
+                hint: 英文小写和短横线，例如 p12；新增作品不要和已有 ID 重复
+              - label: 中文名称
+                name: name
+                widget: string
+              - label: 英文名称
+                name: name_en
+                widget: string
+              - label: 分类值
+                name: cat
+                widget: select
+                options:
+                  - { label: 别墅大宅, value: villa }
+                  - { label: 住宅空间, value: apartment }
+                  - { label: 商业空间, value: commercial }
+                  - { label: 酒店民宿, value: hotel }
+              - label: 中文分类名
+                name: catName
+                widget: string
+              - label: 英文分类名
+                name: catName_en
+                widget: string
+              - label: 中文地点/面积
+                name: loc
+                widget: string
+              - label: 英文地点/面积
+                name: loc_en
+                widget: string
+              - label: 封面图
+                name: cover
+                widget: image
+              - label: VR 链接
+                name: vr
+                widget: string
+                required: false
+              - label: 中文简介
+                name: intro
+                widget: text
+              - label: 英文简介
+                name: intro_en
+                widget: text
+              - label: 作品图集
+                name: gallery
+                widget: list
+                summary: '{{fields.cap}} / {{fields.src}}'
+                fields:
+                  - label: 图片
+                    name: src
+                    widget: image
+                  - label: 中文说明
+                    name: cap
+                    widget: string
+                  - label: 英文说明
+                    name: cap_en
+                    widget: string
+
+  - name: materials
+    label: 博粤优选
+    files:
+      - label: 硬装图册
+        name: data
+        file: assets/data/materials.json
+        fields:
+          - label: 专辑列表
+            name: albums
+            widget: list
+            summary: '{{fields.zh}} / {{fields.en}}'
+            fields:
+              - label: 专辑 ID
+                name: id
+                widget: string
+              - label: 中文专辑名
+                name: zh
+                widget: string
+              - label: 英文专辑名
+                name: en
+                widget: string
+              - label: 图片目录
+                name: dir
+                widget: string
+                hint: 对应 assets/img/catalog/ 下的文件夹名，例如 boyue
+              - label: 专辑说明
+                name: note
+                widget: object
+                fields:
+                  - label: 中文说明
+                    name: zh
+                    widget: string
+                  - label: 英文说明
+                    name: en
+                    widget: string
+              - label: 分组列表
+                name: groups
+                widget: list
+                summary: '{{fields.zh}} / {{fields.en}}'
+                fields:
+                  - label: 分组 ID
+                    name: id
+                    widget: string
+                  - label: 中文分组名
+                    name: zh
+                    widget: string
+                  - label: 英文分组名
+                    name: en
+                    widget: string
+                  - label: 图片页码
+                    name: pages
+                    widget: list
+                    field:
+                      label: 页码或路径
+                      name: page
+                      widget: string
+                    hint: 填写数字页码如 12，或目录/页码如 boyue/5；拖动条目即可调整前台图片顺序
+              - label: 3D 实铺链接
+                name: pagesVr
+                widget: list
+                summary: '{{fields.ref}}'
+                fields:
+                  - label: 页码或路径
+                    name: ref
+                    widget: string
+                  - label: 链接列表
+                    name: urls
+                    widget: list
+                    field:
+                      label: URL
+                      name: url
+                      widget: string
+
+  - name: cabinets
+    label: 博粤家
+    files:
+      - label: 软装图册
+        name: data
+        file: assets/data/cabinets.json
+        fields:
+          - label: 专辑列表
+            name: albums
+            widget: list
+            summary: '{{fields.zh}} / {{fields.en}}'
+            fields:
+              - label: 专辑 ID
+                name: id
+                widget: string
+              - label: 中文专辑名
+                name: zh
+                widget: string
+              - label: 英文专辑名
+                name: en
+                widget: string
+              - label: 图片目录
+                name: dir
+                widget: string
+              - label: 专辑说明
+                name: note
+                widget: object
+                fields:
+                  - label: 中文说明
+                    name: zh
+                    widget: string
+                  - label: 英文说明
+                    name: en
+                    widget: string
+              - label: 分组列表
+                name: groups
+                widget: list
+                summary: '{{fields.zh}} / {{fields.en}}'
+                fields:
+                  - label: 分组 ID
+                    name: id
+                    widget: string
+                  - label: 中文分组名
+                    name: zh
+                    widget: string
+                  - label: 英文分组名
+                    name: en
+                    widget: string
+                  - label: 图片页码
+                    name: pages
+                    widget: list
+                    field:
+                      label: 页码或路径
+                      name: page
+                      widget: string
+                    hint: 例如 21 或 curtain/3；拖动条目即可调整前台图片顺序
+              - label: 3D 实铺链接
+                name: pagesVr
+                widget: list
+                summary: '{{fields.ref}}'
+                fields:
+                  - label: 页码或路径
+                    name: ref
+                    widget: string
+                  - label: 链接列表
+                    name: urls
+                    widget: list
+                    field:
+                      label: URL
+                      name: url
+                      widget: string
+
+  - name: doors
+    label: 博粤甄选
+    files:
+      - label: 门窗图册
+        name: data
+        file: assets/data/doors.json
+        fields:
+          - label: 专辑列表
+            name: albums
+            widget: list
+            summary: '{{fields.zh}} / {{fields.en}}'
+            fields:
+              - label: 专辑 ID
+                name: id
+                widget: string
+              - label: 中文专辑名
+                name: zh
+                widget: string
+              - label: 英文专辑名
+                name: en
+                widget: string
+              - label: 图片目录
+                name: dir
+                widget: string
+              - label: 专辑说明
+                name: note
+                widget: object
+                fields:
+                  - label: 中文说明
+                    name: zh
+                    widget: string
+                  - label: 英文说明
+                    name: en
+                    widget: string
+              - label: 分组列表
+                name: groups
+                widget: list
+                summary: '{{fields.zh}} / {{fields.en}}'
+                fields:
+                  - label: 分组 ID
+                    name: id
+                    widget: string
+                  - label: 中文分组名
+                    name: zh
+                    widget: string
+                  - label: 英文分组名
+                    name: en
+                    widget: string
+                  - label: 图片页码
+                    name: pages
+                    widget: list
+                    field:
+                      label: 页码或路径
+                      name: page
+                      widget: string
+                    hint: 例如 mingshi/13 或 shower/5；拖动条目即可调整前台图片顺序
+              - label: 3D 实铺链接
+                name: pagesVr
+                widget: list
+                summary: '{{fields.ref}}'
+                fields:
+                  - label: 页码或路径
+                    name: ref
+                    widget: string
+                  - label: 链接列表
+                    name: urls
+                    widget: list
+                    field:
+                      label: URL
+                      name: url
+                      widget: string

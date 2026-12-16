@@ -1,0 +1,38 @@
+name: Sync CMS data
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'assets/data/**'
+      - 'scripts/build-data.js'
+      - '.github/workflows/sync-cms-data.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Generate front-end data files
+        run: node scripts/build-data.js && node scripts/verify-data.js
+
+      - name: Bump data cache version
+        run: node scripts/bump-cache.js "$(date +%s)"
+
+      - name: Commit generated data files
+        run: |
+          git config user.name "decap-cms-bot"
+          git config user.email "decap-cms-bot@users.noreply.github.com"
+          git add assets/js/projects-data.js assets/js/catalog-data.js *.html
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync CMS data files"
+            git push
+          fi
