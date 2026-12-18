@@ -1,0 +1,17 @@
+{
+  "id": "fabric",
+  "zh": "布艺窗帘",
+  "en": "Fabrics & Curtains",
+  "dir": "curtain",
+  "note_zh": "窗帘与布艺方案图，实景布光呈现真实挂帘效果",
+  "note_en": "Curtain & fabric designs rendered in realistic lighting",
+  "groups": [
+    {
+      "id": "curtain",
+      "zh": "布艺窗帘",
+      "en": "Curtains & Fabric",
+      "pages_text": "curtain/1\ncurtain/2\ncurtain/3\ncurtain/4\ncurtain/5\ncurtain/6\ncurtain/7\ncurtain/8\ncurtain/9\ncurtain/10"
+    }
+  ],
+  "vr_text": ""
+}

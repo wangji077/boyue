@@ -1,0 +1,107 @@
+{
+  "id": "cabinet",
+  "zh": "全屋定制柜",
+  "en": "Whole-House Custom Cabinets",
+  "dir": "yigui",
+  "note_zh": "衣柜 / 橱柜 / 衣帽间 等 16 大柜类，方案图按柜类归组陈列",
+  "note_en": "16 cabinet families — wardrobes, kitchens, closets and more, grouped by type",
+  "groups": [
+    {
+      "id": "yigui",
+      "zh": "衣柜",
+      "en": "Wardrobe",
+      "pages_text": "yigui/1\nyigui/2\nyigui/3\nyigui/4\nyigui/5\nyigui/6\nyigui/7\nyigui/8\nyigui/9\nyigui/10\nyigui/11\nyigui/12\nyigui/13\nyigui/14"
+    },
+    {
+      "id": "jiugui",
+      "zh": "酒柜",
+      "en": "Wine Cabinet",
+      "pages_text": "jiugui/1\njiugui/2\njiugui/3\njiugui/4\njiugui/5\njiugui/6\njiugui/7\njiugui/8\njiugui/9\njiugui/10\njiugui/11\njiugui/12\njiugui/13\njiugui/14"
+    },
+    {
+      "id": "xiegui",
+      "zh": "鞋柜",
+      "en": "Shoe Cabinet",
+      "pages_text": "xiegui/1\nxiegui/2\nxiegui/3\nxiegui/4\nxiegui/5\nxiegui/6\nxiegui/7\nxiegui/8\nxiegui/9\nxiegui/10\nxiegui/11\nxiegui/12\nxiegui/13\nxiegui/14"
+    },
+    {
+      "id": "chugui",
+      "zh": "橱柜",
+      "en": "Kitchen Cabinet",
+      "pages_text": "chugui/1\nchugui/2\nchugui/3\nchugui/4\nchugui/5\nchugui/6\nchugui/7\nchugui/8\nchugui/9\nchugui/10\nchugui/11\nchugui/12\nchugui/13\nchugui/14"
+    },
+    {
+      "id": "yushigui",
+      "zh": "浴室柜",
+      "en": "Bathroom Vanity",
+      "pages_text": "yushigui/1\nyushigui/2\nyushigui/3\nyushigui/4\nyushigui/5\nyushigui/6\nyushigui/7\nyushigui/8\nyushigui/9\nyushigui/10\nyushigui/11\nyushigui/12\nyushigui/13\nyushigui/14"
+    },
+    {
+      "id": "yimaojian",
+      "zh": "衣帽间",
+      "en": "Walk-in Closet",
+      "pages_text": "yimaojian/1\nyimaojian/2\nyimaojian/3\nyimaojian/4\nyimaojian/5\nyimaojian/6\nyimaojian/7\nyimaojian/8\nyimaojian/9\nyimaojian/10\nyimaojian/11\nyimaojian/12\nyimaojian/13\nyimaojian/14"
+    },
+    {
+      "id": "dianshigui",
+      "zh": "电视柜",
+      "en": "TV Unit",
+      "pages_text": "dianshigui/1\ndianshigui/2\ndianshigui/3\ndianshigui/4\ndianshigui/5\ndianshigui/6\ndianshigui/7\ndianshigui/8\ndianshigui/9\ndianshigui/10\ndianshigui/11\ndianshigui/12\ndianshigui/13\ndianshigui/14"
+    },
+    {
+      "id": "shugui",
+      "zh": "书柜",
+      "en": "Bookcase",
+      "pages_text": "shugui/1\nshugui/2\nshugui/3\nshugui/4\nshugui/5\nshugui/6\nshugui/7\nshugui/8\nshugui/9\nshugui/10\nshugui/11\nshugui/12\nshugui/13\nshugui/14"
+    },
+    {
+      "id": "biangui",
+      "zh": "边柜",
+      "en": "Side Cabinet",
+      "pages_text": "biangui/1\nbiangui/2\nbiangui/3\nbiangui/4\nbiangui/5\nbiangui/6\nbiangui/7\nbiangui/8\nbiangui/9\nbiangui/10\nbiangui/11\nbiangui/12\nbiangui/13\nbiangui/14\nbiangui/15\nbiangui/16\nbiangui/17\nbiangui/18\nbiangui/19\nbiangui/20\nbiangui/21"
+    },
+    {
+      "id": "tatami",
+      "zh": "榻榻米",
+      "en": "Tatami Room",
+      "pages_text": "tatami/1\ntatami/2\ntatami/3\ntatami/4\ntatami/5\ntatami/6\ntatami/7\ntatami/8\ntatami/9\ntatami/10\ntatami/11\ntatami/12\ntatami/13\ntatami/14\ntatami/15\ntatami/16\ntatami/17\ntatami/18\ntatami/19\ntatami/20\ntatami/21"
+    },
+    {
+      "id": "xuanguangui",
+      "zh": "玄关柜",
+      "en": "Entry Cabinet",
+      "pages_text": "xuanguangui/1\nxuanguangui/2\nxuanguangui/3\nxuanguangui/4\nxuanguangui/5\nxuanguangui/6\nxuanguangui/7\nxuanguangui/8\nxuanguangui/9\nxuanguangui/10\nxuanguangui/11\nxuanguangui/12\nxuanguangui/13\nxuanguangui/14\nxuanguangui/15\nxuanguangui/16\nxuanguangui/17\nxuanguangui/18\nxuanguangui/19\nxuanguangui/20"
+    },
+    {
+      "id": "yangtaigui",
+      "zh": "阳台柜",
+      "en": "Balcony Cabinet",
+      "pages_text": "yangtaigui/1\nyangtaigui/2\nyangtaigui/3\nyangtaigui/4\nyangtaigui/5\nyangtaigui/6\nyangtaigui/7\nyangtaigui/8\nyangtaigui/9\nyangtaigui/10\nyangtaigui/11\nyangtaigui/12\nyangtaigui/13\nyangtaigui/14\nyangtaigui/15\nyangtaigui/16\nyangtaigui/17\nyangtaigui/18\nyangtaigui/19\nyangtaigui/20"
+    },
+    {
+      "id": "canbiangui",
+      "zh": "餐边柜",
+      "en": "Sideboard",
+      "pages_text": "canbiangui/1\ncanbiangui/2\ncanbiangui/3\ncanbiangui/4\ncanbiangui/5\ncanbiangui/6\ncanbiangui/7\ncanbiangui/8\ncanbiangui/9\ncanbiangui/10\ncanbiangui/11\ncanbiangui/12\ncanbiangui/13\ncanbiangui/14\ncanbiangui/15\ncanbiangui/16\ncanbiangui/17\ncanbiangui/18\ncanbiangui/19\ncanbiangui/20\ncanbiangui/21"
+    },
+    {
+      "id": "chuantougui",
+      "zh": "床头柜",
+      "en": "Nightstand",
+      "pages_text": "chuantougui/1\nchuantougui/2\nchuantougui/3\nchuantougui/4\nchuantougui/5\nchuantougui/6\nchuantougui/7\nchuantougui/8\nchuantougui/9\nchuantougui/10\nchuantougui/11\nchuantougui/12\nchuantougui/13\nchuantougui/14\nchuantougui/15\nchuantougui/16\nchuantougui/17\nchuantougui/18\nchuantougui/19\nchuantougui/20\nchuantougui/21"
+    },
+    {
+      "id": "xiyigui",
+      "zh": "洗衣柜",
+      "en": "Laundry Cabinet",
+      "pages_text": "xiyigui/1\nxiyigui/2\nxiyigui/3\nxiyigui/4\nxiyigui/5\nxiyigui/6\nxiyigui/7\nxiyigui/8\nxiyigui/9\nxiyigui/10\nxiyigui/11\nxiyigui/12\nxiyigui/13\nxiyigui/14\nxiyigui/15\nxiyigui/16\nxiyigui/17\nxiyigui/18\nxiyigui/19\nxiyigui/20\nxiyigui/21"
+    },
+    {
+      "id": "bataigui",
+      "zh": "吧台柜",
+      "en": "Bar Cabinet",
+      "pages_text": "bataigui/1\nbataigui/2\nbataigui/3\nbataigui/4\nbataigui/5\nbataigui/6\nbataigui/7\nbataigui/8\nbataigui/9\nbataigui/10\nbataigui/11\nbataigui/12\nbataigui/13\nbataigui/14\nbataigui/15\nbataigui/16\nbataigui/17\nbataigui/18\nbataigui/19\nbataigui/20\nbataigui/21"
+    }
+  ],
+  "vr_text": ""
+}

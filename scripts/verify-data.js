@@ -28,9 +28,13 @@ function readJson(name) {
 const projects = loadProjects();
 const catalog = loadCatalog();
 const projectData = readJson('projects.json');
-const materials = readJson('materials.json').albums;
-const cabinets = readJson('cabinets.json').albums;
-const doors = readJson('doors.json').albums;
+const materials = [readJson('materials.json')];
+const cabinets = [
+  readJson('cabinet.json'),
+  readJson('fabric.json'),
+  readJson('lighting.json')
+];
+const doors = [readJson('doors.json')];
 
 const oldProjectSource = gitShow('assets/js/projects-data.js');
 const oldProjects = new Function(oldProjectSource + '\nreturn PROJECTS;')();
@@ -41,6 +45,9 @@ const oldCatalog = oldScope.window.CATALOG;
 
 assert.deepStrictEqual(projects, oldProjects, 'projects data changed after CMS migration');
 assert.deepStrictEqual(catalog, oldCatalog, 'catalog data changed after CMS migration');
+
+const projectSource = fs.readFileSync(path.join(root, 'assets', 'js', 'projects-data.js'), 'utf8');
+if (!/function renderCards/.test(projectSource)) throw new Error('renderCards missing from projects-data.js');
 
 if (projects.length !== projectData.projects.length) throw new Error('projects count mismatch');
 if (catalog.materials.length !== materials.length) throw new Error('materials count mismatch');

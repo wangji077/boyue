@@ -14,12 +14,24 @@ function normalizePage(page) {
   return page;
 }
 
-function vrFromCms(list) {
+function parsePages(text) {
+  return String(text || '')
+    .split(/[\n,，]+/)
+    .map(function (s) { return s.trim(); })
+    .filter(Boolean)
+    .map(normalizePage);
+}
+
+function parseVr(text) {
   const out = {};
-  (list || []).forEach(function (item) {
-    if (!item || !item.ref) return;
-    const urls = (item.urls || []).map(function (u) { return u && u.url; }).filter(Boolean);
-    if (urls.length) out[item.ref] = urls;
+  String(text || '').split(/\n/).forEach(function (line) {
+    const parts = line.split('|');
+    if (parts.length < 2) return;
+    const ref = parts[0].trim();
+    const url = parts.slice(1).join('|').trim();
+    if (!ref || !url) return;
+    if (!out[ref]) out[ref] = [];
+    out[ref].push(url);
   });
   return out;
 }
@@ -31,32 +43,34 @@ function albumFromCms(album) {
     en: album.en || '',
     dir: album.dir || '',
     note: {
-      zh: (album.note && album.note.zh) || '',
-      en: (album.note && album.note.en) || ''
+      zh: album.note_zh || '',
+      en: album.note_en || ''
     },
     groups: (album.groups || []).map(function (group) {
       return {
         id: group.id || '',
         zh: group.zh || '',
         en: group.en || '',
-        pages: (group.pages || []).map(normalizePage)
+        pages: parsePages(group.pages_text)
       };
     })
   };
-  const vr = vrFromCms(album.pagesVr);
+  const vr = parseVr(album.vr_text);
   if (Object.keys(vr).length) out.pagesVr = vr;
   return out;
 }
 
 const projects = readJson('projects.json').projects || [];
-const materials = readJson('materials.json').albums || [];
-const cabinets = readJson('cabinets.json').albums || [];
-const doors = readJson('doors.json').albums || [];
+const materials = albumFromCms(readJson('materials.json'));
+const cabinet = albumFromCms(readJson('cabinet.json'));
+const fabric = albumFromCms(readJson('fabric.json'));
+const lighting = albumFromCms(readJson('lighting.json'));
+const doors = albumFromCms(readJson('doors.json'));
 
 const catalog = {
-  materials: materials.map(albumFromCms),
-  cabinets: cabinets.map(albumFromCms),
-  doors: doors.map(albumFromCms)
+  materials: [materials],
+  cabinets: [cabinet, fabric, lighting],
+  doors: [doors]
 };
 
 const projectHeader = [
@@ -88,4 +102,4 @@ fs.writeFileSync(
   'utf8'
 );
 
-console.log('Generated projects-data.js and catalog-data.js from CMS JSON.');
+console.log('Generated projects-data.js and catalog-data.js from simple CMS JSON.');
