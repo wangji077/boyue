@@ -6,11 +6,12 @@
   <title>博粤美装 · 网站内容管理</title>
   <link rel="stylesheet" href="theme.css">
   <script>
-    /* 首次进入默认用网格卡片视图（能看到作品封面）；之后尊重用户自己的切换 */
+    /* 首次升级到新版后台时默认切到网格卡片视图（能看到作品封面）；只执行一次，之后尊重用户自己的切换 */
     try {
       var byuViewKey = 'decap-cms.entries.viewStyle';
-      if (!window.localStorage.getItem(byuViewKey)) {
+      if (!window.localStorage.getItem('byu.viewStyleInit')) {
         window.localStorage.setItem(byuViewKey, 'VIEW_STYLE_GRID');
+        window.localStorage.setItem('byu.viewStyleInit', '1');
       }
     } catch (err) {}
   </script>
