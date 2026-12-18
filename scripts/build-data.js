@@ -74,9 +74,11 @@ const catalogHeader = [
   ' */'
 ].join('\n');
 
+const projectRuntime = fs.readFileSync(path.join(__dirname, 'projects-runtime.js'), 'utf8');
+
 fs.writeFileSync(
   path.join(jsDir, 'projects-data.js'),
-  projectHeader + '\nvar PROJECTS = ' + JSON.stringify(projects, null, 2) + ';\n',
+  projectHeader + '\nvar PROJECTS = ' + JSON.stringify(projects, null, 2) + ';\n\n' + projectRuntime,
   'utf8'
 );
 
