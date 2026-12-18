@@ -85,11 +85,17 @@ function albumFromCms(album) {
       en: album.note_en || ''
     },
     groups: (album.groups || []).map(function (group) {
+      const uploads = (group.new_images || [])
+        .map(function (item) {
+          if (!item) return '';
+          return typeof item === 'string' ? item : (item.image || '');
+        })
+        .filter(Boolean);
       return {
         id: group.id || '',
         zh: group.zh || '',
         en: group.en || '',
-        pages: parsePages(group.pages_text)
+        pages: parsePages(group.pages_text).concat(uploads)
       };
     })
   };

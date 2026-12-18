@@ -1,9 +1,10 @@
 /* 在线图册通用渲染：纹理/品牌导航条 + 分组卡片 + 灯箱 + 3D 实景 + 品类按钮跳转
  * 依赖：catalog-data.js（window.CATALOG）、页面声明 window.CATALOG_SCOPE
  * 容器：#catalog-root；灯箱：#catLightbox
- * pages 兼容两种写法：
- *   数字 n           → assets/img/catalog/{album.dir}/cat-NNx.jpg（doors 整册）
- *   "目录/页码" 字符串 → assets/img/catalog/{目录}/cat-NNx.jpg（materials 纹理分组）
+ * pages 兼容三种写法：
+ *   数字 n                → assets/img/catalog/{album.dir}/cat-NNx.jpg（doors 整册）
+ *   "目录/页码" 字符串     → assets/img/catalog/{目录}/cat-NNx.jpg（materials 纹理分组）
+ *   "assets/img/uploads/…" → 后台直接上传的新图片，按路径原样使用
  * 单专辑且带 groups 时，顶部导航显示纹理分组；否则显示各专辑。
  */
 (function () {
@@ -16,8 +17,24 @@
 
   var flat = [];
   var pad = function (n) { return n > 99 ? String(n) : ('0' + n).slice(-2); };
-  /* 解析页引用：返回 { dir, n } */
+  /* 页引用可为三种：
+   *   数字 n            → 图册专辑页码
+   *   "目录/页码" 字符串 → 图册某册页码
+   *   "assets/..." 路径  → 后台直接上传的新图片（不做页码拼接） */
+  var isDirect = function (p) {
+    if (typeof p !== 'string') return false;
+    var s = p.trim();
+    return /^(https?:)?\/\//i.test(s) || /^\/?assets\//i.test(s) || /\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(s);
+  };
   var pageRef = function (al, p) {
+    if (isDirect(p)) {
+      var s = String(p).trim();
+      if (!/^(https?:)?\/\//i.test(s)) {
+        s = s.replace(/^\.?\/+/, '');
+        if (s.indexOf('assets/') !== 0) s = 'assets/img/uploads/' + s;
+      }
+      return { src: s, direct: true };
+    }
     if (typeof p === 'string') {
       var k = p.split('/');
       return { dir: k[0], n: parseInt(k[1], 10) };
@@ -25,11 +42,17 @@
     return { dir: al.dir, n: p };
   };
   var imgBase = function (ref, suffix) {
+    if (ref.src) return ref.src;
     return 'assets/img/catalog/' + ref.dir + '/cat-' + pad(ref.n) + suffix + '.jpg';
   };
   /* 图片资源版本号：换图或修图后改这里，URL 变化即绕过浏览器与 CDN 旧缓存 */
   var CAT_VER = 'v=3';
   var withVer = function (u) { return u + (u.indexOf('?') < 0 ? '?' : '&') + CAT_VER; };
+  /* 上传图片按原始文件名访问，不追加图册版本号，便于替换同名文件后立即生效 */
+  var assetFor = function (ref, suffix) {
+    var u = imgBase(ref, suffix);
+    return ref.src ? u : withVer(u);
+  };
   var vrOf = function (al, p) {
     return (al.pagesVr && al.pagesVr[String(p)]) || [];
   };
@@ -181,7 +204,7 @@
         var ref = pageRef(al, p);
         var vr = vrOf(al, p);
         var no = pad(gi + 1);
-        var label = gname ? gname + ' · ' + no : 'P' + ref.n;
+        var label = gname ? gname + ' · ' + no : 'P' + (ref.src ? no : ref.n);
         var idx = flat.length;
         flat.push({ ref: ref, vr: vr, label: label });
         var card = document.createElement('button');
@@ -189,12 +212,14 @@
         card.className = 'cat-card';
         var thumbH = single ? 360 : 676;
         card.setAttribute('aria-label', label);
-        var thumbJpg = withVer(imgBase(ref, 't'));
-        var thumbWebp = withVer(imgBase(ref, 't').replace(/\.jpg$/, '.webp'));
+        var thumbJpg = assetFor(ref, 't');
+        /* 上传图片没有 WebP 缩略图，直接使用原图，不做双格式回退 */
+        var thumbMain = ref.src ? thumbJpg : withVer(imgBase(ref, 't').replace(/\.jpg$/, '.webp'));
+        var fbAttr = ref.src ? '' : ' data-fb="' + thumbJpg + '"';
         /* src 由 catLazy 在进入视口时按需赋值，这里只放 data-src */
         card.innerHTML =
           '<span class="cat-thumb-wrap">' +
-            '<img data-src="' + thumbWebp + '" data-fb="' + thumbJpg + '" alt="" width="480" height="' + thumbH + '" decoding="async">' +
+            '<img data-src="' + thumbMain + '"' + fbAttr + ' alt="" width="480" height="' + thumbH + '" decoding="async">' +
             (vr.length ? '<span class="cat-vr-badge">3D ×' + vr.length + '</span>' : '') +
           '</span>' +
           '<span class="cat-plabel">' + label + '</span>';
@@ -252,7 +277,7 @@
     if (!lbHots || !lbQr) return;
     lbHots.innerHTML = '';
     lbQr.innerHTML = '';
-    var rec = window.QR_LINKS && window.QR_LINKS[it.ref.dir + '/' + it.ref.n];
+    var rec = !it.ref.src && window.QR_LINKS && window.QR_LINKS[it.ref.dir + '/' + it.ref.n];
     if (!rec || !rec.items || !rec.items.length) return;
     var build = function () {
       var nw = lbImg.naturalWidth, nh = lbImg.naturalHeight;
@@ -284,7 +309,7 @@
   function render() {
     var it = flat[cur];
     if (lbStage) zReset();
-    lbImg.src = withVer(imgBase(it.ref, 'f'));
+    lbImg.src = assetFor(it.ref, 'f');
     lbImg.alt = it.label || '';
     lbLabel.textContent = it.label || '';
     if (swBox) swBox.innerHTML = '';   /* 翻页时先清空旧色卡，图片解码完成后重建 */
@@ -306,7 +331,7 @@
     [cur + 1, cur - 1].forEach(function (n) {
       if (n >= 0 && n < flat.length) {
         var im = new Image();
-        im.src = withVer(imgBase(flat[n].ref, 'f'));
+        im.src = assetFor(flat[n].ref, 'f');
       }
     });
   }
@@ -513,7 +538,7 @@
   function buildSwatches() {
     if (lb.hidden || !lbImg.naturalWidth) return;
     /* 只为"当前页且已加载完成"的图片建卡：防止兜底定时器把上一张的色错挂过来 */
-    var want = withVer(imgBase(flat[cur].ref, 'f'));
+    var want = assetFor(flat[cur].ref, 'f');
     if (lbImg.getAttribute('src') !== want || !lbImg.complete) return;
     /* 同一张图只建一次，避免 load 事件与兜底定时器重复触发 */
     var key = want;
@@ -521,7 +546,7 @@
     /* 优先用预生成色卡（catalog-colors.js，file:// 本地打开也能显示），
        数据缺失时再回退到 canvas 实时提取（file:// 下浏览器会拒绝读像素，回退静默失败） */
     var it = flat[cur];
-    var pre = window.CAT_COLORS && window.CAT_COLORS[it.ref.dir + '/' + it.ref.n];
+    var pre = !it.ref.src && window.CAT_COLORS && window.CAT_COLORS[it.ref.dir + '/' + it.ref.n];
     var colors = pre && pre.length ? pre : [];
     if (!colors.length) {
       try { colors = swPalette(lbImg); } catch (err) { return; }

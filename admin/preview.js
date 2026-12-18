@@ -40,9 +40,28 @@
     return num > 99 ? String(num) : ('0' + num).slice(-2);
   }
 
-  function pageThumb(ref, fallbackDir) {
+  function isDirectRef(raw) {
+    return /^(https?:)?\/\//i.test(raw) || /^\/?assets\//i.test(raw) || /\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(raw);
+  }
+
+  function resolveImage(props, value) {
+    if (!value) return '';
+    var raw = String(value).trim();
+    if (!raw) return '';
+    if (/^(https?:|data:|blob:)/i.test(raw)) return raw;
+    var resolved = props ? assetUrl(props, raw) : raw;
+    if (/^(https?:|data:|blob:)/i.test(resolved)) return resolved;
+    var clean = String(resolved || raw).replace(/^\.?\/+/, '');
+    if (clean.indexOf('assets/') !== 0) clean = 'assets/img/uploads/' + clean;
+    return siteUrl(clean);
+  }
+
+  function pageThumb(ref, fallbackDir, props) {
     var raw = String(ref || '').trim();
     if (!raw) return '';
+    if (isDirectRef(raw)) {
+      return resolveImage(props, raw);
+    }
     var folder = fallbackDir || '';
     var num = raw;
     var match = raw.match(/^(.*)\/(\d+)$/);
@@ -88,7 +107,7 @@
     render: function () {
       var props = this.props;
       var data = entryData(props);
-      var cover = assetUrl(props, data.cover);
+      var cover = resolveImage(props, data.cover);
       var gallery = Array.isArray(data.gallery) ? data.gallery : [];
       var category = CATEGORY_LABELS[data.cat] || '';
       var meta = [category, data.loc].filter(Boolean).join(' · ');
@@ -123,7 +142,7 @@
           gallery.length ? h('div', { className: 'by-gallery' },
             gallery.map(function (item, index) {
               return h('div', { className: 'by-gallery-item', key: index },
-                coverNode(assetUrl(props, item && item.src), 'by-gallery-img')
+                coverNode(resolveImage(props, item && item.src), 'by-gallery-img')
               );
             })
           ) : h('div', { className: 'by-empty by-empty--block' }, '还没有作品图片'),
@@ -163,21 +182,28 @@
               groups.length ? h('div', { className: 'by-sections' },
                 groups.map(function (group, index) {
                   var pages = parseLines(group && group.pages_text);
+                  var uploads = (Array.isArray(group && group.new_images) ? group.new_images : [])
+                    .map(function (item) {
+                      if (!item) return '';
+                      return typeof item === 'string' ? item : (item.image || '');
+                    })
+                    .filter(Boolean);
+                  var all = pages.concat(uploads);
                   return h('section', { className: 'by-section', key: index },
                     h('div', { className: 'by-section-head' },
                       h('h2', {}, (group && group.zh) || '未命名分类'),
-                      h('span', {}, pages.length + ' 张')
+                      h('span', {}, all.length + ' 张')
                     ),
-                    pages.length ? h('div', { className: 'by-catalog-grid' },
-                      pages.map(function (ref, i) {
-                        var src = pageThumb(ref, fallbackDir);
-                        return h('div', { className: 'by-catalog-item', key: i, title: String(ref) },
+                    all.length ? h('div', { className: 'by-catalog-grid' },
+                      all.map(function (ref, i) {
+                        var src = pageThumb(ref, fallbackDir, this.props);
+                        return h('div', { className: 'by-catalog-item', key: i, title: String(typeof ref === 'string' ? ref : '') },
                           src ? h('img', { src: src, alt: '', loading: 'lazy', onError: handleImgError }) : h('div', { className: 'by-empty' }, String(ref))
                         );
-                      })
+                      }, this)
                     ) : h('div', { className: 'by-empty by-empty--block' }, '这个分类还没有图片')
                   );
-                })
+                }, this)
               ) : h('div', { className: 'by-empty by-empty--block' }, '还没有分类')
             )
           )

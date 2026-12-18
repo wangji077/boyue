@@ -111,6 +111,15 @@ collections:
                 name: pages_text
                 widget: text
                 hint: 一行一个图片编号，例如 boyue/5；从上到下的顺序就是官网显示顺序
+              - label: 上传新图片（可选）
+                name: new_images
+                widget: list
+                summary: '{{fields.image}}'
+                fields:
+                  - label: 图片
+                    name: image
+                    widget: image
+                hint: 点“+”上传电脑里的新图片（JPG/PNG/WebP，建议单张 2MB 以内），保存后自动排在“图片列表”已有图片之后
           - label: 3D 链接（可留空）
             name: vr_text
             widget: text
@@ -156,6 +165,15 @@ collections:
                 name: pages_text
                 widget: text
                 hint: 一行一个图片编号，例如 yigui/1；从上到下的顺序就是官网显示顺序
+              - label: 上传新图片（可选）
+                name: new_images
+                widget: list
+                summary: '{{fields.image}}'
+                fields:
+                  - label: 图片
+                    name: image
+                    widget: image
+                hint: 点“+”上传电脑里的新图片（JPG/PNG/WebP，建议单张 2MB 以内），保存后自动排在“图片列表”已有图片之后
           - { label: 3D 链接, name: vr_text, widget: hidden, default: '' }
 
       - label: 布艺窗帘
@@ -194,6 +212,15 @@ collections:
                 name: pages_text
                 widget: text
                 hint: 一行一个图片编号，例如 curtain/1；从上到下的顺序就是官网显示顺序
+              - label: 上传新图片（可选）
+                name: new_images
+                widget: list
+                summary: '{{fields.image}}'
+                fields:
+                  - label: 图片
+                    name: image
+                    widget: image
+                hint: 点“+”上传电脑里的新图片（JPG/PNG/WebP，建议单张 2MB 以内），保存后自动排在“图片列表”已有图片之后
           - { label: 3D 链接, name: vr_text, widget: hidden, default: '' }
 
       - label: 灯具饰品
@@ -232,6 +259,15 @@ collections:
                 name: pages_text
                 widget: text
                 hint: 一行一个页码，例如 21；从上到下的顺序就是官网显示顺序
+              - label: 上传新图片（可选）
+                name: new_images
+                widget: list
+                summary: '{{fields.image}}'
+                fields:
+                  - label: 图片
+                    name: image
+                    widget: image
+                hint: 点“+”上传电脑里的新图片（JPG/PNG/WebP，建议单张 2MB 以内），保存后自动排在“图片列表”已有图片之后
           - { label: 3D 链接, name: vr_text, widget: hidden, default: '' }
 
   - name: doors
@@ -273,4 +309,13 @@ collections:
                 name: pages_text
                 widget: text
                 hint: 一行一个图片编号，例如 mingshi/13；从上到下的顺序就是官网显示顺序
+              - label: 上传新图片（可选）
+                name: new_images
+                widget: list
+                summary: '{{fields.image}}'
+                fields:
+                  - label: 图片
+                    name: image
+                    widget: image
+                hint: 点“+”上传电脑里的新图片（JPG/PNG/WebP，建议单张 2MB 以内），保存后自动排在“图片列表”已有图片之后
           - { label: 3D 链接, name: vr_text, widget: hidden, default: '' }

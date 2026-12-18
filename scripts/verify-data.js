@@ -1,13 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
-const cp = require('child_process');
 
 const root = path.resolve(__dirname, '..');
-
-function gitShow(file) {
-  return cp.execFileSync('git', ['-C', root, 'show', 'HEAD:' + file], { encoding: 'utf8' });
-}
 
 function loadProjects() {
   const src = fs.readFileSync(path.join(root, 'assets', 'js', 'projects-data.js'), 'utf8');
@@ -23,6 +18,12 @@ function loadCatalog() {
 
 function readJson(name) {
   return JSON.parse(fs.readFileSync(path.join(root, 'assets', 'data', name), 'utf8'));
+}
+
+function isDirectRef(ref) {
+  if (typeof ref !== 'string') return false;
+  const s = ref.trim();
+  return /^(https?:)?\/\//i.test(s) || /^\/?assets\//i.test(s) || /\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(s);
 }
 
 const projects = loadProjects();
@@ -42,23 +43,47 @@ const cabinets = [
 ];
 const doors = [readJson('doors.json')];
 
-const oldProjectSource = gitShow('assets/js/projects-data.js');
-const oldProjects = new Function(oldProjectSource + '\nreturn PROJECTS;')();
-const oldCatalogSource = gitShow('assets/js/catalog-data.js');
-const oldScope = { window: {} };
-new Function('window', oldCatalogSource)(oldScope.window);
-const oldCatalog = oldScope.window.CATALOG;
-
-assert.deepStrictEqual(projects, oldProjects, 'projects data changed after CMS migration');
-assert.deepStrictEqual(catalog, oldCatalog, 'catalog data changed after CMS migration');
-
 const projectSource = fs.readFileSync(path.join(root, 'assets', 'js', 'projects-data.js'), 'utf8');
 if (!/function renderCards/.test(projectSource)) throw new Error('renderCards missing from projects-data.js');
+if (!/function renderProject/.test(projectSource)) throw new Error('renderProject missing from projects-data.js');
 
 if (projects.length !== projectData.projects.length) throw new Error('projects count mismatch');
 if (catalog.materials.length !== materials.length) throw new Error('materials count mismatch');
 if (catalog.cabinets.length !== cabinets.length) throw new Error('cabinets count mismatch');
 if (catalog.doors.length !== doors.length) throw new Error('doors count mismatch');
+
+projects.forEach(function (p) {
+  if (!p.id) throw new Error('project without id');
+  if (!p.name) throw new Error('project ' + p.id + ' has no name');
+});
+
+let uploadCount = 0;
+let missingUploads = [];
+const albums = [].concat(catalog.materials, catalog.cabinets, catalog.doors);
+
+albums.forEach(function (album) {
+  if (!album || !Array.isArray(album.groups)) throw new Error('album without groups: ' + (album && album.id));
+  album.groups.forEach(function (g) {
+    if (!Array.isArray(g.pages)) throw new Error('group pages is not an array: ' + album.id + '/' + g.id);
+    g.pages.forEach(function (ref) {
+      if (typeof ref === 'number') return;
+      assert.strictEqual(typeof ref, 'string', 'page ref must be number or string');
+      const s = ref.trim();
+      if (!s) throw new Error('empty page ref in ' + album.id + '/' + g.id);
+      if (!isDirectRef(s)) return;
+      uploadCount++;
+      if (/^(https?:)?\/\//i.test(s) || /^data:/i.test(s)) return;
+      const rel = s.replace(/^\.?\/+/, '');
+      const full = path.join(root, rel);
+      if (!fs.existsSync(full)) missingUploads.push(rel);
+    });
+  });
+});
+
+if (missingUploads.length) {
+  console.warn('WARN: ' + missingUploads.length + ' uploaded image(s) not found locally:');
+  missingUploads.slice(0, 10).forEach(function (f) { console.warn('  - ' + f); });
+}
 
 const cabinetPages = catalog.cabinets.reduce(function (sum, album) {
   return sum + album.groups.reduce(function (s, g) { return s + (g.pages || []).length; }, 0);
@@ -70,3 +95,4 @@ console.log('materials albums:', catalog.materials.length);
 console.log('cabinets albums:', catalog.cabinets.length);
 console.log('cabinets pages:', cabinetPages);
 console.log('doors albums:', catalog.doors.length);
+console.log('uploaded images in catalog:', uploadCount);
