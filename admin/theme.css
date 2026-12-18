@@ -1,0 +1,647 @@
+/* 博粤美装 · 后台界面主题（覆盖 Decap CMS 默认外观）
+ * 只做视觉层叠：不修改 CMS 的 DOM 结构，仅通过稳定的组件类名片段与自定义属性装饰。
+ */
+
+:root {
+  --byu-ink: #2a221b;
+  --byu-ink-2: #4d4237;
+  --byu-muted: #8d8174;
+  --byu-gold: #b08a57;
+  --byu-gold-deep: #8f6b3d;
+  --byu-gold-light: #d7b98d;
+  --byu-cream: #f5f0e8;
+  --byu-cream-2: #ece4d7;
+  --byu-card: #ffffff;
+  --byu-line: rgba(176, 138, 87, .22);
+  --byu-shadow: 0 10px 30px rgba(74, 58, 38, .07);
+  --byu-shadow-lift: 0 18px 40px rgba(74, 58, 38, .14);
+}
+
+html.byu-admin,
+html.byu-admin body {
+  background: var(--byu-cream) !important;
+  color: var(--byu-ink);
+}
+
+html.byu-admin body {
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html.byu-admin #nc-root {
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 520px at 12% -10%, rgba(214, 186, 146, .28), transparent 62%),
+    radial-gradient(900px 480px at 100% 0%, rgba(176, 138, 87, .14), transparent 60%),
+    var(--byu-cream);
+}
+
+/* ---------- 顶栏 ---------- */
+html.byu-admin header[class*="AppHeader"] {
+  height: 64px;
+  background: rgba(255, 255, 255, .86) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  border-bottom: 1px solid var(--byu-line);
+  box-shadow: 0 6px 24px rgba(74, 58, 38, .05);
+  z-index: 300;
+}
+
+html.byu-admin [class*="AppHeaderContent"] {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 26px;
+  height: 64px;
+  align-items: center;
+}
+
+html.byu-admin [class*="AppHeaderNavLink"] {
+  border-radius: 999px !important;
+  padding: 8px 16px !important;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--byu-ink-2) !important;
+  background: transparent !important;
+  transition: background .2s ease, color .2s ease;
+}
+
+html.byu-admin [class*="AppHeaderNavLink"]:hover {
+  background: rgba(176, 138, 87, .1) !important;
+  color: var(--byu-gold-deep) !important;
+}
+
+html.byu-admin [class*="AppHeaderNavLink"].header-link-active,
+html.byu-admin [class*="AppHeaderNavLink"][class*="buttonActive"] {
+  background: rgba(176, 138, 87, .14) !important;
+  color: var(--byu-gold-deep) !important;
+  font-weight: 600;
+}
+
+html.byu-admin [class*="AppHeaderQuickNewButton"] {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  background: linear-gradient(135deg, #c9a46f, #a67f4e) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 0 28px 0 18px !important;
+  font-size: 13px !important;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .02em;
+  box-shadow: 0 8px 18px rgba(176, 138, 87, .32);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+html.byu-admin [class*="AppHeaderQuickNewButton"]::after {
+  border-color: #fff transparent transparent transparent !important;
+}
+
+html.byu-admin [class*="AppHeaderQuickNewButton"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px rgba(176, 138, 87, .4);
+}
+
+html.byu-admin [class*="AppHeaderSiteLink"] {
+  color: var(--byu-muted) !important;
+  font-size: 13px;
+}
+
+/* ---------- 左侧栏 ---------- */
+html.byu-admin aside[class*="SidebarContainer"] {
+  background: var(--byu-card) !important;
+  border: 1px solid var(--byu-line);
+  border-radius: 18px !important;
+  box-shadow: var(--byu-shadow);
+  padding: 18px 12px 14px !important;
+  top: 82px !important;
+}
+
+html.byu-admin [class*="SidebarHeading"] {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 0 !important;
+  font-weight: 700;
+  color: var(--byu-ink) !important;
+  letter-spacing: .08em;
+  padding: 4px 10px 10px !important;
+}
+
+html.byu-admin [class*="SidebarHeading"]::before {
+  content: "内容栏目";
+  font-size: 17px;
+  letter-spacing: .08em;
+}
+
+html.byu-admin [class*="SidebarHeading"]::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--byu-gold), transparent);
+}
+
+html.byu-admin [class*="SearchContainer"] {
+  margin: 4px 2px 12px !important;
+  background: var(--byu-cream) !important;
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+html.byu-admin [class*="SearchContainer"]:focus-within {
+  border-color: var(--byu-line) !important;
+  box-shadow: 0 0 0 3px rgba(176, 138, 87, .12);
+}
+
+html.byu-admin [class*="SearchContainer"] input {
+  background: transparent !important;
+  color: var(--byu-ink) !important;
+  font-size: 13.5px;
+}
+
+html.byu-admin [class*="SearchContainer"] input::placeholder {
+  color: var(--byu-muted) !important;
+}
+
+html.byu-admin [class*="SidebarNavLink"] {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px !important;
+  margin: 2px 0;
+  border-radius: 12px !important;
+  color: var(--byu-ink-2) !important;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  transition: background .2s ease, color .2s ease;
+}
+
+html.byu-admin [class*="SidebarNavLink"]:hover {
+  background: var(--byu-cream) !important;
+  color: var(--byu-gold-deep) !important;
+}
+
+html.byu-admin [class*="SidebarNavLink"].sidebar-active {
+  background: linear-gradient(90deg, rgba(176, 138, 87, .18), rgba(176, 138, 87, .04)) !important;
+  color: var(--byu-gold-deep) !important;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--byu-gold);
+}
+
+html.byu-admin [class*="SidebarNavLink"] [class*="IconWrapper"],
+html.byu-admin [class*="SidebarNavLink"] svg {
+  display: none !important;
+}
+
+html.byu-admin [class*="SidebarNavLink"]::before {
+  content: attr(data-byu-dot);
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--byu-cream);
+  color: var(--byu-gold-deep);
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .2s ease, color .2s ease;
+}
+
+html.byu-admin [class*="SidebarNavLink"].sidebar-active::before,
+html.byu-admin [class*="SidebarNavLink"]:hover::before {
+  background: linear-gradient(135deg, var(--byu-gold-light), var(--byu-gold));
+  color: #fff;
+}
+
+html.byu-admin aside[class*="SidebarContainer"]::after {
+  content: "博粤美装智造 · BOYUE STUDIO";
+  margin-top: auto;
+  padding: 18px 12px 4px;
+  font-size: 10px;
+  letter-spacing: .22em;
+  color: var(--byu-muted);
+  opacity: .75;
+}
+
+/* ---------- 主区域 ---------- */
+html.byu-admin main[class*="CollectionMain"] {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+  padding: 26px 34px 72px 292px !important;
+}
+
+@media (max-width: 799px) {
+  html.byu-admin main[class*="CollectionMain"] {
+    padding: 18px 14px 56px !important;
+  }
+  html.byu-admin aside[class*="SidebarContainer"] {
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+  }
+}
+
+html.byu-admin [class*="CollectionTopContainer"] {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(128deg, #241d16 0%, #362b20 52%, #4c3b29 100%) !important;
+  border: 0 !important;
+  border-radius: 20px !important;
+  padding: 28px 30px !important;
+  color: #f6efe4 !important;
+  box-shadow: 0 18px 44px rgba(44, 36, 28, .22);
+}
+
+html.byu-admin [class*="CollectionTopContainer"]::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -110px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(214, 179, 128, .5), transparent 64%);
+  pointer-events: none;
+}
+
+html.byu-admin [class*="CollectionTopHeading"] {
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 26px !important;
+  font-weight: 700 !important;
+  letter-spacing: .05em;
+  color: #fffdf8 !important;
+  margin: 0 !important;
+}
+
+html.byu-admin [class*="CollectionTopDescription"] {
+  margin-top: 8px;
+  color: rgba(246, 239, 228, .72) !important;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+html.byu-admin [class*="CollectionTopNewButton"] {
+  position: relative;
+  z-index: 1;
+  background: #fbf7f0 !important;
+  color: #3a2d1f !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 10px 22px !important;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+html.byu-admin [class*="CollectionTopNewButton"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, .24);
+}
+
+/* 排序 / 视图切换 */
+html.byu-admin [class*="CollectionControlsContainer"] {
+  margin-top: 18px;
+  color: var(--byu-ink-2);
+}
+
+html.byu-admin [class*="ViewControlsButton"] {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  margin: 0 3px !important;
+  color: #b9ad9e !important;
+  transition: background .2s ease, color .2s ease;
+}
+
+html.byu-admin [class*="ViewControlsButton"]:hover {
+  background: rgba(176, 138, 87, .12);
+  color: var(--byu-gold-deep) !important;
+}
+
+html.byu-admin [class*="ViewControlsButton"][style*="color"] {
+  color: var(--byu-gold-deep) !important;
+}
+
+/* ---------- 条目卡片 ---------- */
+html.byu-admin ul[class*="CardsGrid"] {
+  margin: 18px 0 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+/* 网格视图：图片封面卡片 */
+html.byu-admin ul[class*="CardsGrid"]:has(> [class*="GridCard"]) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+html.byu-admin li[class*="GridCard"] {
+  flex: none !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  border-radius: 16px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+html.byu-admin [class*="GridCardLink"] {
+  position: relative;
+  display: block;
+  height: auto !important;
+  aspect-ratio: 3 / 4;
+  border-radius: 16px !important;
+  overflow: hidden;
+  background-color: #e9e1d5 !important;
+  background-image: var(--byu-cover, none);
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--byu-shadow);
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+
+html.byu-admin [class*="GridCardLink"]:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--byu-shadow-lift);
+  background-color: #e9e1d5 !important;
+}
+
+html.byu-admin [class*="GridCardLink"] [class*="StyledImage"] {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100% !important;
+  z-index: 1;
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+}
+
+html.byu-admin [class*="GridCardLink"]:hover [class*="StyledImage"] {
+  transform: scale(1.06);
+}
+
+html.byu-admin [class*="GridCardLink"] [class*="CardBody"] {
+  position: absolute !important;
+  inset: auto 0 0 0 !important;
+  z-index: 2;
+  height: auto !important;
+  padding: 44px 16px 16px !important;
+  margin: 0 !important;
+  background: linear-gradient(to top, rgba(22, 17, 12, .92) 0%, rgba(22, 17, 12, .55) 55%, rgba(22, 17, 12, 0) 100%);
+}
+
+html.byu-admin [class*="GridCardLink"] [class*="CardBody"]::after {
+  content: none !important;
+  display: none !important;
+}
+
+html.byu-admin [class*="GridCardLink"] [class*="CollectionLabel"] {
+  display: none !important;
+}
+
+html.byu-admin [class*="GridCardLink"] [class*="CardHeading"] {
+  display: block !important;
+  margin: 0 !important;
+}
+
+html.byu-admin [class*="GridCardLink"] [class*="CardHeading"] h2,
+html.byu-admin [class*="GridCardLink"] h2 {
+  margin: 0 !important;
+  color: #fffdf8 !important;
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  line-height: 1.35;
+  letter-spacing: .03em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .4);
+}
+
+html.byu-admin [class*="GridCardLink"] [class*="CardBody"]::before {
+  content: attr(data-byu-meta);
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #e7cda4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 没有封面的文件集合卡片（博粤优选 / 博粤家 / 博粤甄选） */
+html.byu-admin [class*="GridCardLink"]:not([data-byu-has-cover="1"]) {
+  aspect-ratio: auto;
+  min-height: 148px;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, .92), rgba(245, 238, 227, .92)),
+    repeating-linear-gradient(45deg, rgba(176, 138, 87, .06) 0 8px, transparent 8px 16px) !important;
+  background-color: transparent !important;
+  border: 1px solid var(--byu-line);
+}
+
+html.byu-admin [class*="GridCardLink"]:not([data-byu-has-cover="1"]) [class*="CardBody"] {
+  position: relative !important;
+  inset: auto !important;
+  padding: 26px 20px !important;
+  background: transparent !important;
+  min-height: 148px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+html.byu-admin [class*="GridCardLink"]:not([data-byu-has-cover="1"]) [class*="CardBody"]::before {
+  content: "BOYUE";
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  margin: 0;
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: rgba(176, 138, 87, .35);
+}
+
+html.byu-admin [class*="GridCardLink"]:not([data-byu-has-cover="1"]) h2 {
+  color: var(--byu-ink) !important;
+  text-shadow: none !important;
+  font-size: 20px !important;
+}
+
+html.byu-admin [class*="GridCardLink"]:not([data-byu-has-cover="1"]) [class*="CollectionLabel"] {
+  display: block !important;
+  color: var(--byu-gold-deep) !important;
+  letter-spacing: .16em;
+}
+
+/* 列表视图：保留清爽列表，但加封面缩略图与悬浮效果 */
+html.byu-admin ul[class*="CardsGrid"]:has(> [class*="ListCard"]) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 780px;
+  margin: 18px 0 0 !important;
+}
+
+html.byu-admin li[class*="ListCard"] {
+  width: 100% !important;
+  margin: 0 !important;
+  border-radius: 14px !important;
+  background: var(--byu-card) !important;
+  border: 1px solid var(--byu-line);
+  box-shadow: 0 4px 16px rgba(74, 58, 38, .05);
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+html.byu-admin li[class*="ListCard"]:hover {
+  transform: translateY(-2px);
+  border-color: rgba(176, 138, 87, .5);
+  box-shadow: var(--byu-shadow-lift);
+}
+
+html.byu-admin [class*="ListCardLink"] {
+  display: flex !important;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px !important;
+  background: transparent !important;
+}
+
+html.byu-admin [class*="ListCardLink"]::before {
+  content: "";
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  background-color: var(--byu-cream-2);
+  background-image: var(--byu-cover, none);
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 0 1px rgba(74, 58, 38, .06);
+}
+
+html.byu-admin [class*="ListCardLink"]:not([data-byu-cover])::before {
+  background-image: linear-gradient(135deg, #efe6d8, #e2d3bc);
+}
+
+html.byu-admin [class*="ListCardTitle"] {
+  margin: 0 !important;
+  flex: 1;
+  color: var(--byu-ink) !important;
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 17px !important;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+html.byu-admin [class*="ListCardLink"]:hover [class*="ListCardTitle"] {
+  color: var(--byu-gold-deep) !important;
+}
+
+html.byu-admin [class*="NoEntriesMessage"] {
+  padding: 48px 20px;
+  border-radius: 16px;
+  border: 1px dashed var(--byu-line);
+  background: rgba(255, 255, 255, .6);
+  color: var(--byu-muted) !important;
+}
+
+/* ---------- 编辑器页面通用适配 ---------- */
+html.byu-admin [class*="ToolbarContainer"] {
+  background: #fffaf3 !important;
+  border-bottom: 1px solid var(--byu-line) !important;
+  box-shadow: 0 4px 16px rgba(74, 58, 38, .05);
+}
+
+html.byu-admin [class*="BackCollection"] {
+  color: var(--byu-gold-deep) !important;
+  font-weight: 600;
+}
+
+html.byu-admin [class*="PublishedToolbarButton"] {
+  background: #f6efe4 !important;
+  border: 1px solid var(--byu-line) !important;
+  border-radius: 999px !important;
+  color: var(--byu-ink) !important;
+  padding: 5px 14px !important;
+  font-weight: 500;
+}
+
+html.byu-admin [class*="PreviewLink"] {
+  color: var(--byu-gold-deep) !important;
+  font-weight: 600;
+}
+
+html.byu-admin [class*="ControlTopbar"] {
+  background: #f7f0e5 !important;
+  border-bottom: 1px solid var(--byu-line) !important;
+  box-shadow: none !important;
+}
+
+html.byu-admin [class*="ControlPaneContainer"] {
+  background: #faf6ef !important;
+}
+
+html.byu-admin [class*="FieldLabel"] {
+  color: var(--byu-ink) !important;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+html.byu-admin [class*="TopBarContainer"],
+html.byu-admin [class*="StyledListItemTopBar"] {
+  background: #f4ecdf !important;
+  border-bottom: 1px solid var(--byu-line) !important;
+}
+
+html.byu-admin [class*="PreviewPaneContainer"] {
+  background: #efe7da !important;
+}
+
+html.byu-admin [class*="EditorToggle"] button {
+  border-radius: 999px !important;
+}
+
+html.byu-admin input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html.byu-admin textarea,
+html.byu-admin select {
+  border-radius: 10px !important;
+  border-color: rgba(74, 58, 38, .16) !important;
+  background: #fffdf9 !important;
+  color: var(--byu-ink) !important;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+html.byu-admin input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+html.byu-admin textarea:focus,
+html.byu-admin select:focus {
+  border-color: var(--byu-gold) !important;
+  box-shadow: 0 0 0 3px rgba(176, 138, 87, .16) !important;
+  outline: none !important;
+}
+
+html.byu-admin [class*="ControlContainer"] label,
+html.byu-admin [class*="ControlContainer"] p {
+  color: var(--byu-ink-2);
+}
+
+html.byu-admin [class*="ControlHint"] {
+  color: var(--byu-muted) !important;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
