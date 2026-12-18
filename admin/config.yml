@@ -3,7 +3,7 @@ display_url: https://boyum.vip
 
 backend:
   name: turbo-github
-  turbo_site_id: REPLACE_WITH_TURBO_SITE_ID
+  turbo_site_id: 1c59f691-dcdf-44bc-b91c-fea426007d33
   branch: main
 
 media_folder: assets/img/uploads
