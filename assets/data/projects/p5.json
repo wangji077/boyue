@@ -1,0 +1,51 @@
+{
+  "id": "p5",
+  "name": "澄居 · 大平层",
+  "name_en": "Chengju · Luxury Flat",
+  "cat": "apartment",
+  "catName": "住宅空间",
+  "catName_en": "Residential",
+  "loc": "公寓 · 大平层",
+  "loc_en": "Apartment · Large Flat",
+  "cover": "assets/img/p5-01.jpg",
+  "vr": "",
+  "intro": "公区横向展开，主卧衣柜与卫浴通道一体化设计，次卧以同一套木饰面收口。",
+  "intro_en": "A horizontally expanded living area; the master wardrobe and bathroom passage designed as one, with secondary bedrooms finished in the same veneer.",
+  "gallery": [
+    {
+      "src": "assets/img/p5-01.jpg",
+      "cap": "客厅",
+      "cap_en": "Living Room"
+    },
+    {
+      "src": "assets/img/p5-02.jpg",
+      "cap": "餐厅",
+      "cap_en": "Dining"
+    },
+    {
+      "src": "assets/img/p5-03.jpg",
+      "cap": "主卧",
+      "cap_en": "Master Bedroom"
+    },
+    {
+      "src": "assets/img/p5-05.jpg",
+      "cap": "主卧 · 衣柜与通道",
+      "cap_en": "Wardrobe & Passage"
+    },
+    {
+      "src": "assets/img/p5-04.jpg",
+      "cap": "次卧",
+      "cap_en": "Second Bedroom"
+    },
+    {
+      "src": "assets/img/p5-07.jpg",
+      "cap": "次卧 · 衣柜与入口",
+      "cap_en": "Second Bedroom · Wardrobe"
+    },
+    {
+      "src": "assets/img/p5-06.jpg",
+      "cap": "卫生间",
+      "cap_en": "Bathroom"
+    }
+  ]
+}

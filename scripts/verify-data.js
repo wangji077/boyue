@@ -27,7 +27,13 @@ function readJson(name) {
 
 const projects = loadProjects();
 const catalog = loadCatalog();
-const projectData = readJson('projects.json');
+const projectFiles = fs.readdirSync(path.join(root, 'assets', 'data', 'projects'))
+  .filter(function (file) { return file.endsWith('.json'); });
+const projectData = {
+  projects: projectFiles.map(function (file) {
+    return JSON.parse(fs.readFileSync(path.join(root, 'assets', 'data', 'projects', file), 'utf8'));
+  })
+};
 const materials = [readJson('materials.json')];
 const cabinets = [
   readJson('cabinet.json'),

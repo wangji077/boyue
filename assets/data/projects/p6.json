@@ -1,0 +1,51 @@
+{
+  "id": "p6",
+  "name": "叠山 · 四层宅",
+  "name_en": "Dieshan · Four-Storey House",
+  "cat": "villa",
+  "catName": "别墅大宅",
+  "catName_en": "Villa",
+  "loc": "私宅 · 四层",
+  "loc_en": "Private · 4 Storeys",
+  "cover": "assets/img/p6-01.jpg",
+  "vr": "",
+  "intro": "茶区、餐厨自一层向上生长，每层一个完整的生活面，公卫与套卫分层配置。",
+  "intro_en": "One complete living level per floor, growing from the ground-floor tea area upward, with bathrooms distributed across levels.",
+  "gallery": [
+    {
+      "src": "assets/img/p6-01.jpg",
+      "cap": "三楼 · 客厅茶区",
+      "cap_en": "3F Living & Tea"
+    },
+    {
+      "src": "assets/img/p6-03.jpg",
+      "cap": "一楼 · 茶区",
+      "cap_en": "1F Tea Area"
+    },
+    {
+      "src": "assets/img/p6-04.jpg",
+      "cap": "一楼 · 餐厨",
+      "cap_en": "1F Dining & Kitchen"
+    },
+    {
+      "src": "assets/img/p6-05.jpg",
+      "cap": "三楼 · 厨房",
+      "cap_en": "3F Kitchen"
+    },
+    {
+      "src": "assets/img/p6-06.jpg",
+      "cap": "三楼 · 卧室",
+      "cap_en": "3F Bedroom"
+    },
+    {
+      "src": "assets/img/p6-07.jpg",
+      "cap": "三楼 · 公卫",
+      "cap_en": "3F Bathroom"
+    },
+    {
+      "src": "assets/img/p6-02.jpg",
+      "cap": "四楼 · 主卧",
+      "cap_en": "4F Master Bedroom"
+    }
+  ]
+}

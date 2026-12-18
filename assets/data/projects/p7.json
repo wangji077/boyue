@@ -1,0 +1,91 @@
+{
+  "id": "p7",
+  "name": "栖云 · 山水大宅",
+  "name_en": "Qiyun · Oriental Mansion",
+  "cat": "villa",
+  "catName": "别墅大宅",
+  "catName_en": "Villa",
+  "loc": "大宅 · 多层",
+  "loc_en": "Mansion · Multi-level",
+  "cover": "assets/img/hero.jpg",
+  "vr": "",
+  "intro": "餐厅纵深、山水画墙、环灯书房，一套完整的东方叙事。客厅、长辈房、客房与男孩房全屋木作统一对纹。",
+  "intro_en": "A complete oriental narrative: a deep dining hall, a landscape feature wall and a ring-lit study, with matched veneers across every bedroom.",
+  "gallery": [
+    {
+      "src": "assets/img/hero.jpg",
+      "cap": "餐厅 · 纵深主视",
+      "cap_en": "Dining Hall"
+    },
+    {
+      "src": "assets/img/p7-03.jpg",
+      "cap": "客厅 · 山水画墙",
+      "cap_en": "Landscape Feature Wall"
+    },
+    {
+      "src": "assets/img/p7-02.jpg",
+      "cap": "过廊 · 框景",
+      "cap_en": "Framed Corridor"
+    },
+    {
+      "src": "assets/img/p7-12.jpg",
+      "cap": "客厅 · 石墙雕塑",
+      "cap_en": "Stone Wall & Sculpture"
+    },
+    {
+      "src": "assets/img/p7-13.jpg",
+      "cap": "客厅 · 窗前沙发",
+      "cap_en": "Sofa by the Window"
+    },
+    {
+      "src": "assets/img/p7-14.jpg",
+      "cap": "餐厅 · 圆桌俯拍",
+      "cap_en": "Dining Table · Top View"
+    },
+    {
+      "src": "assets/img/p7-04.jpg",
+      "cap": "主卧 · 书房纵深",
+      "cap_en": "Bedroom & Study"
+    },
+    {
+      "src": "assets/img/p7-08.jpg",
+      "cap": "主卧 · 床头正视",
+      "cap_en": "Master Headboard"
+    },
+    {
+      "src": "assets/img/p7-09.jpg",
+      "cap": "主卧 · 入口壁灯",
+      "cap_en": "Entrance Wall Lamps"
+    },
+    {
+      "src": "assets/img/p7-10.jpg",
+      "cap": "长辈房",
+      "cap_en": "Elder's Room"
+    },
+    {
+      "src": "assets/img/p7-11.jpg",
+      "cap": "客房 · 床头",
+      "cap_en": "Guest Bedroom"
+    },
+    {
+      "src": "assets/img/p7-15.jpg",
+      "cap": "客房 · 窗景",
+      "cap_en": "Guest Room View"
+    },
+    {
+      "src": "assets/img/p7-05.jpg",
+      "cap": "阳台 · 茶席",
+      "cap_en": "Balcony Tea Setting"
+    },
+    {
+      "src": "assets/img/p7-06.jpg",
+      "cap": "书房 · 柜体与环灯",
+      "cap_en": "Ring-lit Study"
+    },
+    {
+      "src": "assets/img/p7-07.jpg",
+      "cap": "男孩房",
+      "cap_en": "Boy's Room"
+    }
+  ]
+}

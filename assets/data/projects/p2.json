@@ -1,0 +1,81 @@
+{
+  "id": "p2",
+  "name": "观幕 · 现代别墅",
+  "name_en": "Guanmu · Modern Villa",
+  "cat": "villa",
+  "catName": "别墅大宅",
+  "catName_en": "Villa",
+  "loc": "私宅 · 四层",
+  "loc_en": "Private · 4 Storeys",
+  "cover": "assets/img/p2-02.jpg",
+  "vr": "https://vr.justeasy.cn/view/21697h76t8703w86-1680495825.html",
+  "intro": "地下观影厅、四层起居动线，全宅木作深色系贯通。从玄关悬浮柜到四楼主卧，每一层都以同一套深木与金属细节收口。",
+  "intro_en": "A basement home cinema and four floors of living, unified in dark timber joinery — from the floating foyer cabinet to the fourth-floor master suite.",
+  "gallery": [
+    {
+      "src": "assets/img/p2-02.jpg",
+      "cap": "观影厅 · 投影与座席",
+      "cap_en": "Home Cinema"
+    },
+    {
+      "src": "assets/img/p2-07.jpg",
+      "cap": "观影厅 · 入口视角",
+      "cap_en": "Home Cinema · Entrance"
+    },
+    {
+      "src": "assets/img/p2-08.jpg",
+      "cap": "观影厅 · 吧台",
+      "cap_en": "Cinema Bar Counter"
+    },
+    {
+      "src": "assets/img/p2-01.jpg",
+      "cap": "玄关 · 悬浮柜",
+      "cap_en": "Foyer · Floating Cabinet"
+    },
+    {
+      "src": "assets/img/p2-04.jpg",
+      "cap": "客厅 · 电视墙与窗侧",
+      "cap_en": "Living Room · TV Wall"
+    },
+    {
+      "src": "assets/img/p2-10.jpg",
+      "cap": "客厅 · 沙发与餐边柜",
+      "cap_en": "Sofa & Sideboard"
+    },
+    {
+      "src": "assets/img/p2-03.jpg",
+      "cap": "餐厨",
+      "cap_en": "Dining & Kitchen"
+    },
+    {
+      "src": "assets/img/p2-09.jpg",
+      "cap": "餐厅 · 反向视角",
+      "cap_en": "Dining · Reverse View"
+    },
+    {
+      "src": "assets/img/p2-05.jpg",
+      "cap": "三楼 · 套房一",
+      "cap_en": "3F Suite I"
+    },
+    {
+      "src": "assets/img/p2-12.jpg",
+      "cap": "多功能室 · 书桌与休闲",
+      "cap_en": "Multipurpose Desk"
+    },
+    {
+      "src": "assets/img/p2-06.jpg",
+      "cap": "四楼 · 主卧",
+      "cap_en": "4F Master Bedroom"
+    },
+    {
+      "src": "assets/img/p2-11.jpg",
+      "cap": "四主卫 · 浴缸与窗",
+      "cap_en": "4F Bath · Bathtub"
+    },
+    {
+      "src": "assets/img/p2-13.jpg",
+      "cap": "四楼 · 卧室",
+      "cap_en": "4F Bedroom"
+    }
+  ]
+}

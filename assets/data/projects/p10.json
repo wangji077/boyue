@@ -1,0 +1,86 @@
+{
+  "id": "p10",
+  "name": "拾光 · 原木极简",
+  "name_en": "Shiguang · Timber Minimal",
+  "cat": "apartment",
+  "catName": "住宅空间",
+  "catName_en": "Residential",
+  "loc": "公寓 · 大平层",
+  "loc_en": "Apartment · Large Flat",
+  "cover": "assets/img/p10-06.jpg",
+  "vr": "",
+  "intro": "全屋以浅橡木柜体组织收纳：客厅木作墙、餐边整柜、厨房高柜与卧室衣柜同色贯通，光与木是唯一的主角。",
+  "intro_en": "Pale-oak cabinetry organises the whole home — living feature wall, dining sideboard, kitchen tall units and bedroom wardrobes in one continuous tone.",
+  "gallery": [
+    {
+      "src": "assets/img/p10-01.jpg",
+      "cap": "过廊 · 端景",
+      "cap_en": "Corridor"
+    },
+    {
+      "src": "assets/img/p10-02.jpg",
+      "cap": "客厅 · 木作墙",
+      "cap_en": "Timber Feature Wall"
+    },
+    {
+      "src": "assets/img/p10-03.jpg",
+      "cap": "阳台 · 休闲椅",
+      "cap_en": "Balcony Chairs"
+    },
+    {
+      "src": "assets/img/p10-04.jpg",
+      "cap": "客厅 · 茶桌",
+      "cap_en": "Tea Table"
+    },
+    {
+      "src": "assets/img/p10-05.jpg",
+      "cap": "陈列细节",
+      "cap_en": "Shelving Detail"
+    },
+    {
+      "src": "assets/img/p10-06.jpg",
+      "cap": "客厅 · 主视",
+      "cap_en": "Living Room"
+    },
+    {
+      "src": "assets/img/p10-07.jpg",
+      "cap": "客厅 · 窗景",
+      "cap_en": "Living · Window View"
+    },
+    {
+      "src": "assets/img/p10-08.jpg",
+      "cap": "卧室 · 床尾凳",
+      "cap_en": "Bedroom Bench"
+    },
+    {
+      "src": "assets/img/p10-09.jpg",
+      "cap": "厨房",
+      "cap_en": "Kitchen"
+    },
+    {
+      "src": "assets/img/p10-10.jpg",
+      "cap": "厨房 · 木作柜",
+      "cap_en": "Kitchen Cabinets"
+    },
+    {
+      "src": "assets/img/p10-11.jpg",
+      "cap": "餐厅 · 木桌",
+      "cap_en": "Dining Table"
+    },
+    {
+      "src": "assets/img/p10-12.jpg",
+      "cap": "餐厅 · 细节",
+      "cap_en": "Dining Detail"
+    },
+    {
+      "src": "assets/img/p10-13.jpg",
+      "cap": "厨房 · 台面",
+      "cap_en": "Kitchen Counter"
+    },
+    {
+      "src": "assets/img/p10-14.jpg",
+      "cap": "卧室 · 亚麻床品",
+      "cap_en": "Bedroom Linen"
+    }
+  ]
+}

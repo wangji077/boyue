@@ -36,6 +36,44 @@ function parseVr(text) {
   return out;
 }
 
+const CATEGORY_MAP = {
+  villa: { zh: '别墅大宅', en: 'Villa' },
+  apartment: { zh: '住宅空间', en: 'Residential' },
+  commercial: { zh: '商业空间', en: 'Commercial' },
+  hotel: { zh: '酒店民宿', en: 'Hotel' }
+};
+
+function projectSortKey(id) {
+  const n = parseInt(String(id || '').replace(/\D+/g, ''), 10);
+  return isNaN(n) ? 999999 : n;
+}
+
+function projectFromCms(data, fileName) {
+  const id = data.id || path.basename(fileName, '.json');
+  const category = CATEGORY_MAP[data.cat] || { zh: data.catName || '', en: data.catName_en || '' };
+  return {
+    id: id,
+    name: data.name || '',
+    name_en: data.name_en || '',
+    cat: data.cat || '',
+    catName: category.zh,
+    catName_en: category.en,
+    loc: data.loc || '',
+    loc_en: data.loc_en || '',
+    cover: data.cover || '',
+    vr: data.vr || '',
+    intro: data.intro || '',
+    intro_en: data.intro_en || '',
+    gallery: (data.gallery || []).map(function (item) {
+      return {
+        src: item.src || '',
+        cap: item.cap || '',
+        cap_en: item.cap_en || ''
+      };
+    })
+  };
+}
+
 function albumFromCms(album) {
   const out = {
     id: album.id || '',
@@ -60,7 +98,14 @@ function albumFromCms(album) {
   return out;
 }
 
-const projects = readJson('projects.json').projects || [];
+const projectsDir = path.join(dataDir, 'projects');
+const projects = fs.readdirSync(projectsDir)
+  .filter(function (file) { return file.endsWith('.json'); })
+  .map(function (file) {
+    return projectFromCms(JSON.parse(fs.readFileSync(path.join(projectsDir, file), 'utf8')), file);
+  })
+  .sort(function (a, b) { return projectSortKey(a.id) - projectSortKey(b.id); });
+
 const materials = albumFromCms(readJson('materials.json'));
 const cabinet = albumFromCms(readJson('cabinet.json'));
 const fabric = albumFromCms(readJson('fabric.json'));

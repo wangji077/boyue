@@ -1,0 +1,91 @@
+{
+  "id": "p1",
+  "name": "山水序 · 新中式大宅",
+  "name_en": "Shanshui · Chinese Contemporary Residence",
+  "cat": "villa",
+  "catName": "别墅大宅",
+  "catName_en": "Villa",
+  "loc": "广东 · 别墅",
+  "loc_en": "Guangdong · Villa",
+  "cover": "assets/img/p1-01.jpg",
+  "vr": "https://vr.justeasy.cn/view/1dke713i54990405-1742669815.html",
+  "intro": "以山水为骨、木作为肌，门墙柜一体贯通两层客厅。客厅、茶室、餐厅与卧室由同一套木作语言串联，石材与木皮交替，形成安静而有层次的东方空间。",
+  "intro_en": "Two storeys organised by one joinery system. Living rooms, tea room, dining and bedrooms share the same timber language, with stone and veneer alternating in a quiet, layered oriental composition.",
+  "gallery": [
+    {
+      "src": "assets/img/p1-01.jpg",
+      "cap": "客厅 · 空间主视",
+      "cap_en": "Living Room"
+    },
+    {
+      "src": "assets/img/p1-02.jpg",
+      "cap": "客厅 · 山水电视墙",
+      "cap_en": "Landscape TV Wall"
+    },
+    {
+      "src": "assets/img/p1-03.jpg",
+      "cap": "茶室",
+      "cap_en": "Tea Room"
+    },
+    {
+      "src": "assets/img/p1-04.jpg",
+      "cap": "餐厅 · 酒柜与收纳",
+      "cap_en": "Dining & Wine Cabinet"
+    },
+    {
+      "src": "assets/img/p1-05.jpg",
+      "cap": "卧室 · 床头整体",
+      "cap_en": "Bedroom · Headboard Wall"
+    },
+    {
+      "src": "assets/img/p1-06.jpg",
+      "cap": "卧室 · 空间主视",
+      "cap_en": "Bedroom"
+    },
+    {
+      "src": "assets/img/p1-07.jpg",
+      "cap": "卫浴 · 浴缸区",
+      "cap_en": "Bathroom · Bathtub"
+    },
+    {
+      "src": "assets/img/p1-08.jpg",
+      "cap": "客厅 · 四号厅",
+      "cap_en": "Living Room IV"
+    },
+    {
+      "src": "assets/img/p1-09.jpg",
+      "cap": "客厅 · 五号厅",
+      "cap_en": "Living Room V"
+    },
+    {
+      "src": "assets/img/p1-10.jpg",
+      "cap": "窗边会客区",
+      "cap_en": "Window Lounge"
+    },
+    {
+      "src": "assets/img/p1-11.jpg",
+      "cap": "客厅 · 七号厅",
+      "cap_en": "Living Room VII"
+    },
+    {
+      "src": "assets/img/p1-12.jpg",
+      "cap": "客厅 · 八号厅",
+      "cap_en": "Living Room VIII"
+    },
+    {
+      "src": "assets/img/p1-13.jpg",
+      "cap": "餐厅 · 空间主视",
+      "cap_en": "Dining"
+    },
+    {
+      "src": "assets/img/p1-14.jpg",
+      "cap": "卧室 · 三号房",
+      "cap_en": "Bedroom III"
+    },
+    {
+      "src": "assets/img/p1-15.jpg",
+      "cap": "卫浴 · 双台盆",
+      "cap_en": "Bathroom · Double Vanity"
+    }
+  ]
+}

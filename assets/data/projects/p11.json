@@ -1,0 +1,86 @@
+{
+  "id": "p11",
+  "name": "暖屿 · 暖调平层",
+  "name_en": "Nuanyu · Warm Flat",
+  "cat": "apartment",
+  "catName": "住宅空间",
+  "catName_en": "Residential",
+  "loc": "公寓 · 180㎡",
+  "loc_en": "Apartment · 180 m²",
+  "cover": "assets/img/p11-03.jpg",
+  "vr": "",
+  "intro": "米色艺术涂料与暖木柜体包裹全屋，圆窗、纸灯与弧形家具让 180 平米始终松弛，餐厨一体以岛台收口。",
+  "intro_en": "Beige limewash and warm timber wrap the home; round windows, paper lanterns and curved furniture keep 180 m² relaxed, closed by an island in the open kitchen.",
+  "gallery": [
+    {
+      "src": "assets/img/p11-01.jpg",
+      "cap": "客厅 · 橄榄绿沙发",
+      "cap_en": "Living · Olive Sofa"
+    },
+    {
+      "src": "assets/img/p11-02.jpg",
+      "cap": "起居区",
+      "cap_en": "Lounge"
+    },
+    {
+      "src": "assets/img/p11-03.jpg",
+      "cap": "客厅 · 纸灯",
+      "cap_en": "Paper Lantern"
+    },
+    {
+      "src": "assets/img/p11-04.jpg",
+      "cap": "休闲角",
+      "cap_en": "Lounge Corner"
+    },
+    {
+      "src": "assets/img/p11-05.jpg",
+      "cap": "客厅 · 电视墙",
+      "cap_en": "TV Wall"
+    },
+    {
+      "src": "assets/img/p11-06.jpg",
+      "cap": "纸灯细节",
+      "cap_en": "Lantern Detail"
+    },
+    {
+      "src": "assets/img/p11-07.jpg",
+      "cap": "餐厅 · 圆桌",
+      "cap_en": "Round Dining Table"
+    },
+    {
+      "src": "assets/img/p11-08.jpg",
+      "cap": "餐厅 · 圆窗",
+      "cap_en": "Round Window"
+    },
+    {
+      "src": "assets/img/p11-09.jpg",
+      "cap": "餐边柜与吧台凳",
+      "cap_en": "Sideboard & Stools"
+    },
+    {
+      "src": "assets/img/p11-10.jpg",
+      "cap": "卡座 · 圆窗",
+      "cap_en": "Booth & Porthole"
+    },
+    {
+      "src": "assets/img/p11-11.jpg",
+      "cap": "过廊",
+      "cap_en": "Corridor"
+    },
+    {
+      "src": "assets/img/p11-12.jpg",
+      "cap": "餐厅 · 主视",
+      "cap_en": "Dining"
+    },
+    {
+      "src": "assets/img/p11-13.jpg",
+      "cap": "厨房 · 岛台",
+      "cap_en": "Kitchen Island"
+    },
+    {
+      "src": "assets/img/p11-14.jpg",
+      "cap": "厨房 · 深色岛台",
+      "cap_en": "Kitchen · Dark Island"
+    }
+  ]
+}

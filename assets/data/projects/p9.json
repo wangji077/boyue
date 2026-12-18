@@ -1,0 +1,86 @@
+{
+  "id": "p9",
+  "name": "沁园 · 法式别墅",
+  "name_en": "Qinyuan · French Villa",
+  "cat": "villa",
+  "catName": "别墅大宅",
+  "catName_en": "Villa",
+  "loc": "别墅 · 578㎡",
+  "loc_en": "Villa · 578 m²",
+  "cover": "assets/img/p9-01.jpg",
+  "vr": "",
+  "intro": "旋转楼梯与穹顶大厅定调，奶油白木作、拱形门洞与壁炉护墙板整宅定制，法式骨架配现代生活动线。",
+  "intro_en": "A spiral staircase and vaulted hall set the tone: cream-toned bespoke joinery, arched openings and panellied fireplaces — a French skeleton with a modern plan.",
+  "gallery": [
+    {
+      "src": "assets/img/p9-01.jpg",
+      "cap": "旋转楼梯",
+      "cap_en": "Spiral Staircase"
+    },
+    {
+      "src": "assets/img/p9-02.jpg",
+      "cap": "穹顶大厅",
+      "cap_en": "Vaulted Hall"
+    },
+    {
+      "src": "assets/img/p9-03.jpg",
+      "cap": "楼梯 · 花艺",
+      "cap_en": "Stair & Floral"
+    },
+    {
+      "src": "assets/img/p9-04.jpg",
+      "cap": "餐厅",
+      "cap_en": "Dining"
+    },
+    {
+      "src": "assets/img/p9-05.jpg",
+      "cap": "入户门厅",
+      "cap_en": "Entry Hall"
+    },
+    {
+      "src": "assets/img/p9-06.jpg",
+      "cap": "弧形休闲椅",
+      "cap_en": "Curved Lounge Chair"
+    },
+    {
+      "src": "assets/img/p9-07.jpg",
+      "cap": "拱形过廊",
+      "cap_en": "Arched Corridor"
+    },
+    {
+      "src": "assets/img/p9-08.jpg",
+      "cap": "客厅 · 壁炉",
+      "cap_en": "Living · Fireplace"
+    },
+    {
+      "src": "assets/img/p9-09.jpg",
+      "cap": "客厅 · 吊灯",
+      "cap_en": "Living · Chandelier"
+    },
+    {
+      "src": "assets/img/p9-10.jpg",
+      "cap": "客厅 · 横厅",
+      "cap_en": "Living · Wide View"
+    },
+    {
+      "src": "assets/img/p9-11.jpg",
+      "cap": "窗边单椅",
+      "cap_en": "Window Armchair"
+    },
+    {
+      "src": "assets/img/p9-12.jpg",
+      "cap": "客厅 · 钢琴区",
+      "cap_en": "Piano Area"
+    },
+    {
+      "src": "assets/img/p9-13.jpg",
+      "cap": "客厅 · 全景",
+      "cap_en": "Living · Panorama"
+    },
+    {
+      "src": "assets/img/p9-14.jpg",
+      "cap": "客厅 · 弧形沙发",
+      "cap_en": "Curved Sofa"
+    }
+  ]
+}

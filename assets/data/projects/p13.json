@@ -1,0 +1,81 @@
+{
+  "id": "p13",
+  "name": "归家 · 现代平层",
+  "name_en": "Guijia · Modern Flat",
+  "cat": "apartment",
+  "catName": "住宅空间",
+  "catName_en": "Residential",
+  "loc": "私宅 · 平层",
+  "loc_en": "Private · Flat",
+  "cover": "assets/img/p13-04.jpg",
+  "vr": "",
+  "intro": "灰绿与暖白分层铺开，横厅以电视墙与条纹餐桌定场，西厨中岛与吧台串联餐厨，是一款克制的现代定制样板。",
+  "intro_en": "Sage green over warm white: a wide living hall set by the TV wall and striped dining table, with island and bar counter linking kitchen to dining in a restrained modern scheme.",
+  "gallery": [
+    {
+      "src": "assets/img/p13-01.jpg",
+      "cap": "玻璃展示柜",
+      "cap_en": "Glass Display"
+    },
+    {
+      "src": "assets/img/p13-02.jpg",
+      "cap": "窗边起居",
+      "cap_en": "Window Lounge"
+    },
+    {
+      "src": "assets/img/p13-03.jpg",
+      "cap": "窗边圆几",
+      "cap_en": "Window Side Table"
+    },
+    {
+      "src": "assets/img/p13-04.jpg",
+      "cap": "客厅 · 横厅",
+      "cap_en": "Living · Wide View"
+    },
+    {
+      "src": "assets/img/p13-05.jpg",
+      "cap": "客厅 · 电视墙",
+      "cap_en": "TV Wall"
+    },
+    {
+      "src": "assets/img/p13-06.jpg",
+      "cap": "客厅 · 沙发与吊灯",
+      "cap_en": "Sofa & Pendant"
+    },
+    {
+      "src": "assets/img/p13-07.jpg",
+      "cap": "餐厅 · 条纹桌",
+      "cap_en": "Striped Dining Table"
+    },
+    {
+      "src": "assets/img/p13-08.jpg",
+      "cap": "餐厨 · 吧台",
+      "cap_en": "Dining & Bar"
+    },
+    {
+      "src": "assets/img/p13-09.jpg",
+      "cap": "餐厅 · 主视",
+      "cap_en": "Dining"
+    },
+    {
+      "src": "assets/img/p13-10.jpg",
+      "cap": "厨房 · 中岛",
+      "cap_en": "Kitchen Island"
+    },
+    {
+      "src": "assets/img/p13-11.jpg",
+      "cap": "西厨 · 吧台",
+      "cap_en": "Bar Counter"
+    },
+    {
+      "src": "assets/img/p13-12.jpg",
+      "cap": "壁画与烛台",
+      "cap_en": "Art & Candlelight"
+    },
+    {
+      "src": "assets/img/p13-13.jpg",
+      "cap": "咖啡角",
+      "cap_en": "Coffee Corner"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "p12",
+  "name": "栖野 · 花园之家",
+  "name_en": "Qiye · Garden House",
+  "cat": "villa",
+  "catName": "别墅大宅",
+  "catName_en": "Villa",
+  "loc": "私宅 · 花园",
+  "loc_en": "Private · Garden",
+  "cover": "assets/img/p12-03.jpg",
+  "vr": "",
+  "intro": "原木、藤编与白墙把花园请进室内，挑空客厅与楼梯艺术墙成为家的中心，厨房岛台与早餐位围绕日光布置。",
+  "intro_en": "Timber, rattan and white walls invite the garden in; a double-height living room and art-lined stair anchor the home, with kitchen island and breakfast nook arranged around daylight.",
+  "gallery": [
+    {
+      "src": "assets/img/p12-01.jpg",
+      "cap": "餐厨 · 主视",
+      "cap_en": "Dining & Kitchen"
+    },
+    {
+      "src": "assets/img/p12-02.jpg",
+      "cap": "客厅 · 楼梯",
+      "cap_en": "Living & Stair"
+    },
+    {
+      "src": "assets/img/p12-03.jpg",
+      "cap": "客厅 · 花园景",
+      "cap_en": "Garden View"
+    },
+    {
+      "src": "assets/img/p12-04.jpg",
+      "cap": "木作柜体",
+      "cap_en": "Cabinetry"
+    },
+    {
+      "src": "assets/img/p12-05.jpg",
+      "cap": "花园休闲区",
+      "cap_en": "Garden Lounge"
+    },
+    {
+      "src": "assets/img/p12-06.jpg",
+      "cap": "窗边吧台凳",
+      "cap_en": "Window Stool"
+    },
+    {
+      "src": "assets/img/p12-07.jpg",
+      "cap": "楼梯 · 艺术墙",
+      "cap_en": "Stair & Art"
+    },
+    {
+      "src": "assets/img/p12-08.jpg",
+      "cap": "挑空客厅",
+      "cap_en": "Double-height Living"
+    },
+    {
+      "src": "assets/img/p12-09.jpg",
+      "cap": "厨房 · 岛台",
+      "cap_en": "Kitchen Island"
+    },
+    {
+      "src": "assets/img/p12-10.jpg",
+      "cap": "厨房",
+      "cap_en": "Kitchen"
+    },
+    {
+      "src": "assets/img/p12-11.jpg",
+      "cap": "厨房 · 早餐位",
+      "cap_en": "Breakfast Nook"
+    },
+    {
+      "src": "assets/img/p12-12.jpg",
+      "cap": "餐厅 · 黑桌",
+      "cap_en": "Dining · Black Table"
+    },
+    {
+      "src": "assets/img/p12-13.jpg",
+      "cap": "餐桌一角",
+      "cap_en": "Dining Nook"
+    },
+    {
+      "src": "assets/img/p12-14.jpg",
+      "cap": "阳光房",
+      "cap_en": "Sunroom"
+    }
+  ]
+}

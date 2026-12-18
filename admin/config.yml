@@ -12,79 +12,71 @@ public_folder: assets/img/uploads
 collections:
   - name: projects
     label: 全案作品
-    files:
-      - label: 作品列表
-        name: data
-        file: assets/data/projects.json
+    folder: assets/data/projects
+    extension: .json
+    format: json
+    create: true
+    identifier_field: name
+    slug: '{{fields.id}}'
+    summary: '{{fields.name}}'
+    fields:
+      - label: 作品名称（中文）
+        name: name
+        widget: string
+      - label: 作品名称（英文）
+        name: name_en
+        widget: string
+      - label: 分类
+        name: cat
+        widget: select
+        options:
+          - { label: 别墅大宅, value: villa }
+          - { label: 住宅空间, value: apartment }
+          - { label: 商业空间, value: commercial }
+          - { label: 酒店民宿, value: hotel }
+      - label: 地点/面积（中文）
+        name: loc
+        widget: string
+      - label: 地点/面积（英文）
+        name: loc_en
+        widget: string
+      - label: 封面图
+        name: cover
+        widget: image
+      - label: VR 链接（可留空）
+        name: vr
+        widget: string
+        required: false
+      - label: 简介（中文）
+        name: intro
+        widget: text
+      - label: 简介（英文）
+        name: intro_en
+        widget: text
+      - label: 作品图片
+        name: gallery
+        widget: list
+        summary: '{{fields.cap}}'
         fields:
-          - label: 作品列表
-            name: projects
-            widget: list
-            summary: '{{fields.name}}'
-            fields:
-              - label: 作品名称（中文）
-                name: name
-                widget: string
-              - label: 作品名称（英文）
-                name: name_en
-                widget: string
-              - label: 作品 ID（新增作品才填，别和已有重复）
-                name: id
-                widget: string
-                hint: 例如 p12；老作品不用改
-              - label: 分类
-                name: cat
-                widget: select
-                options:
-                  - { label: 别墅大宅, value: villa }
-                  - { label: 住宅空间, value: apartment }
-                  - { label: 商业空间, value: commercial }
-                  - { label: 酒店民宿, value: hotel }
-              - label: 分类名称（中文）
-                name: catName
-                widget: string
-              - label: 分类名称（英文）
-                name: catName_en
-                widget: string
-              - label: 地点/面积（中文）
-                name: loc
-                widget: string
-              - label: 地点/面积（英文）
-                name: loc_en
-                widget: string
-              - label: 封面图
-                name: cover
-                widget: image
-              - label: VR 链接（可留空）
-                name: vr
-                widget: string
-                required: false
-              - label: 简介（中文）
-                name: intro
-                widget: text
-              - label: 简介（英文）
-                name: intro_en
-                widget: text
-              - label: 作品图片
-                name: gallery
-                widget: list
-                summary: '{{fields.cap}}'
-                fields:
-                  - label: 图片
-                    name: src
-                    widget: image
-                  - label: 图片说明（中文）
-                    name: cap
-                    widget: string
-                  - label: 图片说明（英文）
-                    name: cap_en
-                    widget: string
+          - label: 图片
+            name: src
+            widget: image
+          - label: 图片说明（中文）
+            name: cap
+            widget: string
+          - label: 图片说明（英文）
+            name: cap_en
+            widget: string
+      - label: 作品编号（新增作品才填，老作品不要改）
+        name: id
+        widget: string
+        hint: 例如 p14；新增时必填，不能和已有作品重复
 
   - name: materials
     label: 博粤优选
     files:
       - label: 硬装选材
-        name: data
+        name: materials
         file: assets/data/materials.json
         fields:
           - { label: 专辑代号, name: id, widget: hidden, default: board }
@@ -246,7 +238,7 @@ collections:
     label: 博粤甄选
     files:
       - label: 门窗与浴室隔断
-        name: data
+        name: doors
         file: assets/data/doors.json
         fields:
           - { label: 专辑代号, name: id, widget: hidden, default: dw }

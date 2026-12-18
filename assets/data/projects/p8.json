@@ -1,0 +1,86 @@
+{
+  "id": "p8",
+  "name": "玄墨 · 东方平层",
+  "name_en": "Xuanmo · Oriental Flat",
+  "cat": "apartment",
+  "catName": "住宅空间",
+  "catName_en": "Residential",
+  "loc": "平层 · 555㎡",
+  "loc_en": "Flat · 555 m²",
+  "cover": "assets/img/p8-06.jpg",
+  "vr": "",
+  "intro": "深木与金箔在同一套柜体语言里交替，走廊、玄关到主卧以暗色木皮连续铺陈，屏风与壁画在暗色中点亮东方气质。",
+  "intro_en": "Dark timber and gold leaf alternate within one cabinetry language — corridor, foyer and master suite lined in continuous veneer, with screens and murals glowing against the dark.",
+  "gallery": [
+    {
+      "src": "assets/img/p8-01.jpg",
+      "cap": "休闲椅角落",
+      "cap_en": "Lounge Corner"
+    },
+    {
+      "src": "assets/img/p8-02.jpg",
+      "cap": "窗边卧榻",
+      "cap_en": "Window Chaise"
+    },
+    {
+      "src": "assets/img/p8-03.jpg",
+      "cap": "走廊 · 纵深",
+      "cap_en": "Corridor"
+    },
+    {
+      "src": "assets/img/p8-04.jpg",
+      "cap": "玄关 · 端景",
+      "cap_en": "Foyer Console"
+    },
+    {
+      "src": "assets/img/p8-05.jpg",
+      "cap": "金箔山水屏风",
+      "cap_en": "Gold-leaf Screen"
+    },
+    {
+      "src": "assets/img/p8-06.jpg",
+      "cap": "客厅 · 深色木作",
+      "cap_en": "Living Room"
+    },
+    {
+      "src": "assets/img/p8-07.jpg",
+      "cap": "卧室 · 暖木床头",
+      "cap_en": "Bedroom"
+    },
+    {
+      "src": "assets/img/p8-08.jpg",
+      "cap": "卧室 · 床背壁画",
+      "cap_en": "Bedroom Mural Wall"
+    },
+    {
+      "src": "assets/img/p8-09.jpg",
+      "cap": "客厅 · 横厅主视",
+      "cap_en": "Living · Wide View"
+    },
+    {
+      "src": "assets/img/p8-10.jpg",
+      "cap": "窗边休憩区",
+      "cap_en": "Window Lounge"
+    },
+    {
+      "src": "assets/img/p8-11.jpg",
+      "cap": "客厅 · 单椅组合",
+      "cap_en": "Accent Chairs"
+    },
+    {
+      "src": "assets/img/p8-12.jpg",
+      "cap": "卧室 · 一角",
+      "cap_en": "Bedroom Corner"
+    },
+    {
+      "src": "assets/img/p8-13.jpg",
+      "cap": "阅读角",
+      "cap_en": "Reading Corner"
+    },
+    {
+      "src": "assets/img/p8-14.jpg",
+      "cap": "庭院 · 绿植",
+      "cap_en": "Courtyard Greenery"
+    }
+  ]
+}

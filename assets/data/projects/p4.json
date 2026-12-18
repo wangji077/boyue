@@ -1,0 +1,71 @@
+{
+  "id": "p4",
+  "name": "白集 · 现代四房",
+  "name_en": "Baiji · Modern 4-Bedroom",
+  "cat": "apartment",
+  "catName": "住宅空间",
+  "catName_en": "Residential",
+  "loc": "公寓 · 四房",
+  "loc_en": "Apartment · 4 Bedrooms",
+  "cover": "assets/img/p4-04.jpg",
+  "vr": "",
+  "intro": "钢琴玄关、临窗茶区，以白色与浅木组织全家收纳。四个卧室各自成套，公区横向展开，动线简单直接。",
+  "intro_en": "A piano foyer and window-side tea corner, with whole-home storage in pale oak. Four bedrooms, a horizontal living area and a straightforward circulation.",
+  "gallery": [
+    {
+      "src": "assets/img/p4-04.jpg",
+      "cap": "客厅",
+      "cap_en": "Living Room"
+    },
+    {
+      "src": "assets/img/p4-01.jpg",
+      "cap": "玄关 · 钢琴位",
+      "cap_en": "Foyer · Piano Niche"
+    },
+    {
+      "src": "assets/img/p4-03.jpg",
+      "cap": "餐厅",
+      "cap_en": "Dining"
+    },
+    {
+      "src": "assets/img/p4-02.jpg",
+      "cap": "厨房",
+      "cap_en": "Kitchen"
+    },
+    {
+      "src": "assets/img/p4-05.jpg",
+      "cap": "主卧",
+      "cap_en": "Master Bedroom"
+    },
+    {
+      "src": "assets/img/p4-09.jpg",
+      "cap": "主卧 · 套卫",
+      "cap_en": "En-suite Bathroom"
+    },
+    {
+      "src": "assets/img/p4-10.jpg",
+      "cap": "次卧一",
+      "cap_en": "Bedroom I"
+    },
+    {
+      "src": "assets/img/p4-11.jpg",
+      "cap": "次卧二",
+      "cap_en": "Bedroom II"
+    },
+    {
+      "src": "assets/img/p4-06.jpg",
+      "cap": "临窗茶区",
+      "cap_en": "Window-side Tea Corner"
+    },
+    {
+      "src": "assets/img/p4-07.jpg",
+      "cap": "阳台 · 洗衣区",
+      "cap_en": "Laundry Balcony"
+    },
+    {
+      "src": "assets/img/p4-08.jpg",
+      "cap": "客卫",
+      "cap_en": "Guest Bathroom"
+    }
+  ]
+}
