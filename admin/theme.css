@@ -259,26 +259,27 @@ html.byu-admin [class*="CollectionTopContainer"] {
   box-sizing: border-box;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(128deg, #241d16 0%, #362b20 52%, #4c3b29 100%) !important;
+  /* 从左到右由浅到深的自然渐变 */
+  background: linear-gradient(90deg, #5b4632 0%, #433425 42%, #2e2317 100%) !important;
   border: 0 !important;
   border-radius: 20px !important;
   padding: 26px 30px !important;
   color: #f6efe4 !important;
   box-shadow: 0 18px 44px rgba(44, 36, 28, .22);
-  /* 标题行相对定位，便于把新建按钮固定在右侧 */
+  /* 标题靠左，新建按钮固定在右侧 */
   display: flex !important;
   align-items: center !important;
-  justify-content: center !important;
-  text-align: center !important;
+  justify-content: flex-start !important;
+  text-align: left !important;
 }
 
-/* 标题整行居中，新建按钮绝对定位到右侧 */
+/* 标题行靠左，新建按钮绝对定位到右侧 */
 html.byu-admin [class*="CollectionTopContainer"] [class*="CollectionTopRow"] {
   position: relative;
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
-  justify-content: center !important;
+  justify-content: flex-start !important;
   width: 100%;
   min-height: 44px;
 }
@@ -317,11 +318,18 @@ html.byu-admin [class*="CollectionTopNewButton"] {
   top: 50%;
   transform: translateY(-50%);
   z-index: 2;
+  /* flex 居中，修正按钮内文字偏下 */
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box;
+  height: 38px;
+  line-height: 1 !important;
   background: #fbf7f0 !important;
   color: #3a2d1f !important;
   border: 0 !important;
   border-radius: 999px !important;
-  padding: 10px 22px !important;
+  padding: 0 20px !important;
   font-weight: 600;
   box-shadow: 0 8px 20px rgba(0, 0, 0, .18);
   transition: transform .18s ease, box-shadow .18s ease;
@@ -332,10 +340,20 @@ html.byu-admin [class*="CollectionTopNewButton"]:hover {
   box-shadow: 0 12px 24px rgba(0, 0, 0, .24);
 }
 
-/* 排序 / 视图切换 */
+/* 排序 / 视图切换：与下方卡片网格同宽，按钮靠右对齐 */
 html.byu-admin [class*="CollectionControlsContainer"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
   margin-top: 18px;
   color: var(--byu-ink-2);
+  /* Decap 默认 row-reverse，flex-start 在这里等于靠右对齐网格边缘 */
+  justify-content: flex-start !important;
+}
+
+html.byu-admin [class*="ViewControlsSection"] {
+  max-width: none !important;
 }
 
 html.byu-admin [class*="ViewControlsButton"] {
