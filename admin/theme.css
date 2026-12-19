@@ -252,14 +252,35 @@ html.byu-admin main[class*="CollectionMain"] {
 }
 
 html.byu-admin [class*="CollectionTopContainer"] {
+  /* 拉满主内容宽度，与下方卡片网格右边缘对齐（Decap 默认把这里限制成 682px） */
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
   position: relative;
   overflow: hidden;
   background: linear-gradient(128deg, #241d16 0%, #362b20 52%, #4c3b29 100%) !important;
   border: 0 !important;
   border-radius: 20px !important;
-  padding: 28px 30px !important;
+  padding: 26px 30px !important;
   color: #f6efe4 !important;
   box-shadow: 0 18px 44px rgba(44, 36, 28, .22);
+  /* 标题行相对定位，便于把新建按钮固定在右侧 */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
+
+/* 标题整行居中，新建按钮绝对定位到右侧 */
+html.byu-admin [class*="CollectionTopContainer"] [class*="CollectionTopRow"] {
+  position: relative;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100%;
+  min-height: 44px;
 }
 
 html.byu-admin [class*="CollectionTopContainer"]::after {
@@ -291,8 +312,11 @@ html.byu-admin [class*="CollectionTopDescription"] {
 }
 
 html.byu-admin [class*="CollectionTopNewButton"] {
-  position: relative;
-  z-index: 1;
+  position: absolute !important;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
   background: #fbf7f0 !important;
   color: #3a2d1f !important;
   border: 0 !important;
@@ -304,7 +328,7 @@ html.byu-admin [class*="CollectionTopNewButton"] {
 }
 
 html.byu-admin [class*="CollectionTopNewButton"]:hover {
-  transform: translateY(-1px);
+  transform: translateY(calc(-50% - 2px));
   box-shadow: 0 12px 24px rgba(0, 0, 0, .24);
 }
 
