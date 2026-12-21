@@ -252,7 +252,8 @@
             h('div', { className: 'by-page-hero' },
               h('span', { className: 'by-page-kicker' }, 'BOYUE'),
               h('h1', {}, '首页轮播'),
-              h('p', { className: 'by-page-note' }, '按下方顺序播放；手机竖屏用竖图，电脑横屏用横图（未传横图时自动用竖图）')
+              h('p', { className: 'by-page-note' },
+                '每 ' + (data.interval || 2) + ' 秒切换；手机竖屏用竖图，电脑横屏用横图（未传横图时自动用竖图）')
             ),
             slides.length
               ? h('div', { className: 'by-sections' },
@@ -278,7 +279,7 @@
     }
   });
 
-  CMS.registerPreviewStyle('preview.css?v=1797833192');
+  CMS.registerPreviewStyle('preview.css?v=1797833912');
   CMS.registerPreviewTemplate('hero', HeroPreview);
   CMS.registerPreviewTemplate('projects', ProjectPreview);
   CMS.registerPreviewTemplate('materials', catalogPreview('博粤优选'));

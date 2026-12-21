@@ -102,6 +102,10 @@ const cabinetPages = catalog.cabinets.reduce(function (sum, album) {
 const hero = loadHero();
 if (!hero.data || !Array.isArray(hero.data.slides)) throw new Error('HERO.slides missing from hero-data.js');
 if (!/class="slide/.test(hero.source)) throw new Error('hero render runtime missing from hero-data.js');
+const heroInterval = Number(hero.data.interval);
+if (!isFinite(heroInterval) || heroInterval < 1 || heroInterval > 60) {
+  console.warn('WARN: hero interval out of range (1-60), front-end will fall back to 2s:', hero.data.interval);
+}
 const heroJson = readJson('hero.json');
 if (hero.data.slides.length !== heroJson.slides.length) throw new Error('hero slides count mismatch');
 hero.data.slides.forEach(function (s, i) {

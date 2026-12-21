@@ -100,8 +100,11 @@
         heroMedia.addEventListener('mouseenter', function () { paused = true; });
         heroMedia.addEventListener('mouseleave', function () { paused = false; });
       }
+      /* 轮播间隔由后台“首页轮播 · 每张停留时间”控制（单位秒），缺省或非法时回退 2 秒 */
+      var intervalSec = parseFloat(window.HERO && window.HERO.interval);
+      if (!isFinite(intervalSec) || intervalSec < 1 || intervalSec > 60) intervalSec = 2;
       var play = function () {
-        timer = setInterval(function () { if (!paused) show(cur + 1); }, 2000);
+        timer = setInterval(function () { if (!paused) show(cur + 1); }, intervalSec * 1000);
       };
 
       dots.forEach(function (b, i) {

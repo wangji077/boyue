@@ -3,6 +3,7 @@
  * 请勿直接修改；请在网站后台 /admin/ 中编辑。
  */
 window.HERO = {
+  "interval": 2,
   "slides": [
     {
       "link": "materials.html",

@@ -49,6 +49,15 @@ collections:
                 name: alt_en
                 widget: string
             hint: 一张一张从上到下排列，就是官网轮播的播放顺序；最多建议 3–5 张
+          - label: 每张停留时间（秒）
+            name: interval
+            widget: number
+            value_type: int
+            min: 1
+            max: 60
+            step: 1
+            default: 2
+            hint: 轮播每隔几秒切换到下一张，建议 2–5 秒；填 1–60 之间的整数
 
   - name: projects
     label: 全案作品
