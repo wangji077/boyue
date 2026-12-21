@@ -212,16 +212,34 @@
     });
   }
 
-  /* 首页轮播预览：按后台顺序显示每张海报（手机竖图为主） */
+  /* 首页轮播预览：手机竖图 + 电脑横图两排，按后台顺序显示 */
   var HeroPreview = createClass({
     render: function () {
       var props = this.props;
       var data = entryData(props);
       var slides = Array.isArray(data.slides) ? data.slides : [];
-      var linkLabel = {
-        'materials.html': '博粤优选', 'soft.html': '博粤家', 'doors.html': '博粤甄选',
-        'projects.html': '全案作品', 'about.html': '关于我们', 'contact.html': '联系我们'
-      };
+
+      /* 一列海报：kind = mobile（竖图 3:4）| pc（横图 16:9） */
+      function grid(kind) {
+        return h('div', { className: 'by-catalog-grid' + (kind === 'pc' ? ' by-hero-grid--pc' : '') },
+          slides.map(function (s, i) {
+            var path = kind === 'pc'
+              ? ((s && s.image_pc) || (s && s.image_mobile) || '')
+              : ((s && s.image_mobile) || '');
+            var src = resolveImage(props, path);
+            var title = (s && s.alt_zh) || '';
+            var label = (kind === 'pc' ? '电脑 ' : '手机 ') + (i + 1) + (title ? ' · ' + title : '');
+            return h('div', {
+              className: 'by-catalog-item' + (kind === 'pc' ? ' by-hero-item--pc' : ''),
+              key: i,
+              title: label
+            },
+              src ? h('img', { src: src, alt: '', loading: 'lazy', onError: handleImgError })
+                  : h('div', { className: 'by-empty' }, '未上传图片')
+            );
+          })
+        );
+      }
 
       return h('div', { className: 'by-preview' },
         h('div', { className: 'by-preview-label' }, '首页轮播 · 页面效果预览'),
@@ -234,25 +252,33 @@
             h('div', { className: 'by-page-hero' },
               h('span', { className: 'by-page-kicker' }, 'BOYUE'),
               h('h1', {}, '首页轮播'),
-              h('p', { className: 'by-page-note' }, '按下方顺序播放；每张显示手机竖图，电脑端自动用横图')
+              h('p', { className: 'by-page-note' }, '按下方顺序播放；手机竖屏用竖图，电脑横屏用横图（未传横图时自动用竖图）')
             ),
-            slides.length ? h('div', { className: 'by-catalog-grid' },
-              slides.map(function (s, i) {
-                var src = resolveImage(props, (s && s.image_mobile) || '');
-                var label = (s && linkLabel[s.link]) || (s && s.link) || '未设置跳转';
-                return h('div', { className: 'by-catalog-item', key: i, title: (s && s.alt_zh) || '' },
-                  src ? h('img', { src: src, alt: '', loading: 'lazy', onError: handleImgError })
-                      : h('div', { className: 'by-empty' }, '未上传图片')
-                );
-              })
-            ) : h('div', { className: 'by-empty by-empty--block' }, '还没有轮播图片，点右侧“+”添加')
+            slides.length
+              ? h('div', { className: 'by-sections' },
+                  h('section', { className: 'by-section' },
+                    h('div', { className: 'by-section-head' },
+                      h('h2', {}, '手机竖图'),
+                      h('span', {}, slides.length + ' 张 · 竖版 3:4')
+                    ),
+                    grid('mobile')
+                  ),
+                  h('section', { className: 'by-section' },
+                    h('div', { className: 'by-section-head' },
+                      h('h2', {}, '电脑横图'),
+                      h('span', {}, slides.length + ' 张 · 横版 16:9')
+                    ),
+                    grid('pc')
+                  )
+                )
+              : h('div', { className: 'by-empty by-empty--block' }, '还没有轮播图片，点右侧“+”添加')
           )
         )
       );
     }
   });
 
-  CMS.registerPreviewStyle('preview.css');
+  CMS.registerPreviewStyle('preview.css?v=1797833192');
   CMS.registerPreviewTemplate('hero', HeroPreview);
   CMS.registerPreviewTemplate('projects', ProjectPreview);
   CMS.registerPreviewTemplate('materials', catalogPreview('博粤优选'));
