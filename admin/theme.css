@@ -240,17 +240,6 @@ html.byu-admin main[class*="CollectionMain"] {
   padding: 26px 34px 72px 292px !important;
 }
 
-@media (max-width: 799px) {
-  html.byu-admin main[class*="CollectionMain"] {
-    padding: 18px 14px 56px !important;
-  }
-  html.byu-admin aside[class*="SidebarContainer"] {
-    position: static !important;
-    width: auto !important;
-    max-width: none !important;
-  }
-}
-
 html.byu-admin [class*="CollectionTopContainer"] {
   /* 拉满主内容宽度，与下方卡片网格右边缘对齐（Decap 默认把这里限制成 682px） */
   width: 100% !important;
@@ -686,4 +675,414 @@ html.byu-admin [class*="ControlHint"] {
   color: var(--byu-muted) !important;
   font-size: 12.5px;
   line-height: 1.6;
+}
+
+/* ============================================================
+ * 移动端适配：与官网一致的暖米色 / 金色 / 深棕风格
+ * 侧栏改为横向栏目条，卡片两列，编辑页改为上下分栏
+ * ============================================================ */
+@media (max-width: 899px) {
+  html.byu-admin,
+  html.byu-admin body,
+  html.byu-admin #nc-root {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  html.byu-admin body {
+    font-size: 15px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html.byu-admin #nc-root {
+    background:
+      radial-gradient(700px 320px at 8% -8%, rgba(214, 186, 146, .3), transparent 62%),
+      radial-gradient(520px 300px at 100% 0%, rgba(176, 138, 87, .12), transparent 60%),
+      var(--byu-cream);
+  }
+
+  /* ---------- 顶栏：压缩高度，保留内容与媒体，收起次要信息 ---------- */
+  html.byu-admin header[class*="AppHeader"] {
+    height: 54px;
+  }
+
+  html.byu-admin [class*="AppHeaderContent"] {
+    display: flex !important;
+    height: 54px;
+    padding: 0 12px !important;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  html.byu-admin [class*="AppHeaderActions"] {
+    display: flex !important;
+    align-items: center;
+  }
+
+  html.byu-admin [class*="AppHeaderNavList"] {
+    display: flex !important;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  html.byu-admin [class*="AppHeaderNavLink"],
+  html.byu-admin [class*="AppHeaderButton"] {
+    padding: 6px 10px !important;
+    font-size: 13px !important;
+    white-space: nowrap;
+  }
+
+  html.byu-admin [class*="AppHeaderActions"] {
+    margin-left: auto;
+  }
+
+  html.byu-admin [class*="AppHeaderSiteLink"],
+  html.byu-admin [class*="AppHeaderTestRepoIndicator"],
+  html.byu-admin [class*="AvatarDropdownButton"] {
+    display: none !important;
+  }
+
+  html.byu-admin [class*="AppHeaderQuickNewButton"] {
+    height: 32px;
+    padding: 0 12px !important;
+    font-size: 12px !important;
+    box-shadow: none;
+  }
+
+  /* ---------- 侧栏：横向可滑动栏目条 ---------- */
+  html.byu-admin aside[class*="SidebarContainer"] {
+    position: relative !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 14px !important;
+    padding: 10px 12px 12px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--byu-line) !important;
+    border-radius: 0 0 16px 16px !important;
+    box-shadow: 0 8px 20px rgba(74, 58, 38, .06) !important;
+    display: block !important;
+  }
+
+  html.byu-admin [class*="SidebarHeading"],
+  html.byu-admin aside[class*="SidebarContainer"]::after,
+  html.byu-admin aside[class*="SidebarContainer"]::before {
+    display: none !important;
+  }
+
+  html.byu-admin [class*="SearchContainer"] {
+    width: 100%;
+    margin: 0 0 8px !important;
+  }
+
+  html.byu-admin [class*="SearchContainer"] input {
+    font-size: 14px;
+  }
+
+  html.byu-admin [class*="SidebarNavList"] {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 2px 0 4px;
+  }
+
+  html.byu-admin [class*="SidebarNavList"]::-webkit-scrollbar {
+    display: none;
+  }
+
+  html.byu-admin [class*="SidebarNavLink"] {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 12px 7px 8px !important;
+    margin: 0 !important;
+    border: 1px solid var(--byu-line) !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, .72) !important;
+    font-size: 13px !important;
+    white-space: nowrap;
+  }
+
+  html.byu-admin [class*="SidebarNavLink"]::before {
+    flex-basis: 22px;
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+    border-radius: 7px;
+  }
+
+  html.byu-admin [class*="SidebarNavLink"].sidebar-active {
+    border-color: rgba(176, 138, 87, .62) !important;
+    box-shadow: none !important;
+  }
+
+  /* ---------- 主区域 ---------- */
+  html.byu-admin [class*="AppMainContainer"] {
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  html.byu-admin main[class*="CollectionMain"] {
+    padding: 0 14px 64px !important;
+  }
+
+  html.byu-admin [class*="CollectionContainer"] {
+    padding: 0 !important;
+  }
+
+  /* ---------- 顶部标题框：标题在上，按钮在下，不再重叠 ---------- */
+  html.byu-admin [class*="CollectionTopContainer"] {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 18px 16px 16px !important;
+    border-radius: 16px !important;
+    min-height: 0 !important;
+  }
+
+  html.byu-admin [class*="CollectionTopContainer"] [class*="CollectionTopRow"] {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    min-height: 0 !important;
+  }
+
+  html.byu-admin [class*="CollectionTopHeading"] {
+    font-size: 21px !important;
+    line-height: 1.3 !important;
+    letter-spacing: .02em !important;
+  }
+
+  html.byu-admin [class*="CollectionTopDescription"] {
+    margin-top: 6px !important;
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+  }
+
+  html.byu-admin [class*="CollectionTopNewButton"] {
+    position: static !important;
+    transform: none !important;
+    align-self: flex-start !important;
+    margin-top: 12px !important;
+    height: 36px !important;
+    padding: 0 16px !important;
+    font-size: 13px !important;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .16) !important;
+  }
+
+  html.byu-admin [class*="CollectionTopNewButton"]:hover {
+    transform: translateY(-1px) !important;
+  }
+
+  html.byu-admin [class*="CollectionTopContainer"]::after {
+    width: 180px;
+    height: 180px;
+    right: -50px;
+    top: -70px;
+  }
+
+  /* ---------- 排序 / 视图按钮 ---------- */
+  html.byu-admin [class*="CollectionControlsContainer"] {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    margin-top: 12px !important;
+    flex-wrap: wrap !important;
+    gap: 8px;
+  }
+
+  html.byu-admin [class*="ViewControlsButton"] {
+    width: 36px;
+    height: 36px;
+  }
+
+  html.byu-admin [class*="StyledDropdownButton"] {
+    min-height: 36px;
+  }
+
+  /* ---------- 卡片网格：两列，和官网移动端一致 ---------- */
+  html.byu-admin ul[class*="CardsGrid"]:has(> [class*="GridCard"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  html.byu-admin [class*="GridCardLink"] [class*="CardBody"] {
+    padding: 34px 10px 10px !important;
+  }
+
+  html.byu-admin [class*="GridCardLink"] h2 {
+    font-size: 14px !important;
+  }
+
+  html.byu-admin [class*="GridCardLink"] [class*="CardBody"]::before {
+    font-size: 9px;
+  }
+
+  html.byu-admin [class*="GridCardLink"]:not([data-byu-has-cover="1"]) {
+    min-height: 132px;
+  }
+
+  html.byu-admin [class*="GridCardLink"]:not([data-byu-has-cover="1"]) [class*="CardBody"] {
+    min-height: 132px;
+    padding: 18px 12px !important;
+  }
+
+  html.byu-admin [class*="GridCardLink"]:not([data-byu-has-cover="1"]) h2 {
+    font-size: 15px !important;
+  }
+
+  html.byu-admin ul[class*="CardsGrid"]:has(> [class*="ListCard"]) {
+    max-width: 100% !important;
+    gap: 10px !important;
+  }
+
+  html.byu-admin [class*="ListCardLink"] {
+    padding: 10px 12px !important;
+    gap: 12px;
+  }
+
+  html.byu-admin [class*="ListCardLink"]::before {
+    flex-basis: 48px;
+    width: 48px;
+    height: 48px;
+  }
+
+  html.byu-admin [class*="ListCardTitle"] {
+    font-size: 15px !important;
+  }
+
+  /* ---------- 编辑页：工具栏吸顶，编辑与预览上下排列 ---------- */
+  html.byu-admin [class*="EditorContainer"] {
+    position: static !important;
+    height: auto !important;
+    min-height: calc(100vh - 54px) !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  html.byu-admin [class*="ToolbarContainer"] {
+    display: flex !important;
+    align-items: center !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 200 !important;
+    height: auto !important;
+    min-height: 52px !important;
+    padding: 8px 12px !important;
+    flex-wrap: wrap !important;
+    gap: 8px;
+    box-sizing: border-box !important;
+  }
+
+  html.byu-admin [class*="ToolbarButton"] {
+    min-height: 34px;
+    padding: 0 12px !important;
+    font-size: 13px !important;
+  }
+
+  html.byu-admin [class*="EditorContainer"] > div[class*="Editor"] {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
+  html.byu-admin [class*="StyledSplitPane"],
+  html.byu-admin .SplitPane {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+  }
+
+  html.byu-admin .SplitPane > .Pane {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    flex: none !important;
+  }
+
+  html.byu-admin .SplitPane > .Resizer {
+    display: none !important;
+  }
+
+  html.byu-admin [class*="ControlPaneContainer"],
+  html.byu-admin [class*="PreviewPaneContainer"] {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  html.byu-admin [class*="PreviewPaneContainer"] {
+    min-height: 420px !important;
+    border-top: 1px solid var(--byu-line) !important;
+  }
+
+  html.byu-admin [class*="PreviewPaneFrame"] {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 420px !important;
+    overflow: auto !important;
+  }
+
+  html.byu-admin [class*="ControlContainer"] {
+    padding: 14px !important;
+  }
+
+  html.byu-admin [class*="FieldLabel"] {
+    font-size: 14px !important;
+  }
+
+  html.byu-admin input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+  html.byu-admin textarea,
+  html.byu-admin select {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    min-height: 42px;
+    font-size: 16px !important;
+  }
+
+  html.byu-admin [class*="EditorToggle"] {
+    display: none !important;
+  }
+
+  /* ---------- 媒体库 ---------- */
+  html.byu-admin [class*="StyledFileGridContainer"],
+  html.byu-admin [class*="CardGridContainer"] {
+    padding: 0 14px 48px !important;
+  }
+
+  html.byu-admin [class*="StyledFileGrid"],
+  html.byu-admin [class*="CardGrid"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    padding: 0 !important;
+  }
+
+  html.byu-admin [class*="StyledFileUploadContainer"] {
+    padding: 12px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  html.byu-admin ul[class*="CardsGrid"]:has(> [class*="GridCard"]) {
+    gap: 8px !important;
+  }
+
+  html.byu-admin [class*="GridCardLink"] h2 {
+    font-size: 13px !important;
+  }
+
+  html.byu-admin [class*="CollectionTopHeading"] {
+    font-size: 19px !important;
+  }
 }

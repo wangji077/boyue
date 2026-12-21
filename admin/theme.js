@@ -6,6 +6,13 @@
   var docEl = document.documentElement;
   docEl.classList.add('byu-admin');
 
+  /* 标记当前视口，方便样式与脚本按 PC / 手机分别微调 */
+  function syncView() {
+    docEl.setAttribute('data-byu-view', window.innerWidth <= 899 ? 'mobile' : 'desktop');
+  }
+  syncView();
+  window.addEventListener('resize', syncView, { passive: true });
+
   /* 首次进入默认使用「网格卡片」视图，能直接看到作品封面；用户手动切换后会记住自己的选择 */
   try {
     var viewKey = 'decap-cms.entries.viewStyle';
@@ -62,6 +69,8 @@
     try { return decodeURIComponent(m[1]); } catch (err) { return m[1]; }
   }
 
+  var lastActiveHref = '';
+
   function decorateSidebar() {
     var links = document.querySelectorAll('a[class*="SidebarNavLink"]');
     links.forEach(function (a) {
@@ -69,6 +78,20 @@
       var name = collectionOf(a.getAttribute('href'));
       a.setAttribute('data-byu-dot', SIDEBAR_DOT[name] || '·');
     });
+
+    /* 手机上栏目条横向滚动，切换栏目后把当前栏目移到可视区域 */
+    if (window.innerWidth <= 899) {
+      var active = document.querySelector('a[class*="SidebarNavLink"].sidebar-active');
+      var href = active ? active.getAttribute('href') : '';
+      if (active && href && href !== lastActiveHref) {
+        lastActiveHref = href;
+        var list = active.parentElement;
+        if (list && list.scrollWidth > list.clientWidth) {
+          var target = active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2;
+          list.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+        }
+      }
+    }
   }
 
   function decorateCards() {
