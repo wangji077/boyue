@@ -104,18 +104,7 @@ collections:
         widget: text
       - label: 作品图片
         name: gallery
-        widget: list
-        summary: '{{fields.cap}}'
-        fields:
-          - label: 图片
-            name: src
-            widget: image
-          - label: 图片说明（中文）
-            name: cap
-            widget: string
-          - label: 图片说明（英文）
-            name: cap_en
-            widget: string
+        widget: batch_gallery
       - label: 作品编号（新增作品才填，老作品不要改）
         name: id
         widget: string

@@ -679,6 +679,249 @@ html.byu-admin [class*="ControlHint"] {
 }
 
 /* ============================================================
+ * 全案作品 · 作品图片批量上传控件（admin/widgets.js）
+ * ============================================================ */
+html.byu-admin .by-batch {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+html.byu-admin .by-batch-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+html.byu-admin .by-batch-pick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c9a46f, #a67f4e);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(176, 138, 87, .28);
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.byu-admin .by-batch-pick:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px rgba(176, 138, 87, .34);
+}
+
+html.byu-admin .by-batch-pick.is-busy {
+  opacity: .6;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+html.byu-admin .by-batch-file {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 0;
+}
+
+html.byu-admin .by-batch-file:disabled {
+  cursor: default;
+}
+
+html.byu-admin .by-batch-count {
+  font-size: 13px;
+  color: var(--byu-muted);
+}
+
+html.byu-admin .by-batch-tip {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--byu-muted);
+}
+
+html.byu-admin .by-batch-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--byu-line);
+  border-radius: 12px;
+  background: #fffdf9;
+}
+
+html.byu-admin .by-batch-progress-text {
+  font-size: 13px;
+  color: var(--byu-gold-deep);
+  font-weight: 600;
+  word-break: break-all;
+}
+
+html.byu-admin .by-batch-progress-track {
+  display: block;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--byu-cream-2);
+  overflow: hidden;
+}
+
+html.byu-admin .by-batch-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #d7b98d, #b08a57);
+  transition: width .25s ease;
+}
+
+html.byu-admin .by-batch-errors {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #fbeee9;
+  border: 1px solid rgba(168, 91, 74, .22);
+}
+
+html.byu-admin .by-batch-error {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #8d4534;
+  word-break: break-all;
+}
+
+html.byu-admin .by-batch-empty {
+  padding: 18px;
+  border: 1px dashed var(--byu-line);
+  border-radius: 12px;
+  background: #fffdf9;
+  color: var(--byu-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+html.byu-admin .by-batch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+html.byu-admin .by-batch-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--byu-line);
+  border-radius: 14px;
+  background: #fffdf9;
+  transition: box-shadow .18s ease, border-color .18s ease;
+}
+
+html.byu-admin .by-batch-item:hover {
+  border-color: rgba(176, 138, 87, .38);
+  box-shadow: 0 6px 18px rgba(74, 58, 38, .06);
+}
+
+html.byu-admin .by-batch-thumb {
+  flex: none;
+  width: 76px;
+  height: 76px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #efe7da;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html.byu-admin .by-batch-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html.byu-admin .by-batch-thumb-empty {
+  font-size: 11px;
+  color: var(--byu-muted);
+}
+
+html.byu-admin .by-batch-fields {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+html.byu-admin .by-batch-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px !important;
+  font-size: 13.5px;
+  background: #fff !important;
+  border: 1px solid rgba(74, 58, 38, .18) !important;
+  color: var(--byu-ink) !important;
+}
+
+html.byu-admin .by-batch-input::placeholder {
+  color: #a89a8a !important;
+}
+
+html.byu-admin .by-batch-tools {
+  flex: none;
+  display: flex;
+  gap: 6px;
+}
+
+html.byu-admin .by-batch-tool {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--byu-line);
+  background: #fff;
+  color: var(--byu-ink-2);
+  font-size: 12.5px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+
+html.byu-admin .by-batch-tool:hover:not(:disabled) {
+  background: var(--byu-cream);
+  color: var(--byu-gold-deep);
+  border-color: rgba(176, 138, 87, .42);
+}
+
+html.byu-admin .by-batch-tool:disabled {
+  opacity: .38;
+  cursor: default;
+}
+
+html.byu-admin .by-batch-tool--danger {
+  color: #a85b4a;
+}
+
+html.byu-admin .by-batch-tool--danger:hover:not(:disabled) {
+  background: #fbeee9;
+  color: #8d4534;
+  border-color: rgba(168, 91, 74, .35);
+}
+
+/* ============================================================
  * 移动端适配：与官网一致的暖米色 / 金色 / 深棕风格
  * 侧栏改为横向栏目条，卡片两列，编辑页改为上下分栏
  * ============================================================ */
@@ -1110,5 +1353,50 @@ html.byu-admin [class*="ControlHint"] {
 
   html.byu-admin [class*="CollectionTopHeading"] {
     font-size: 19px !important;
+  }
+}
+
+/* 批量上传控件 · 手机端 */
+@media (max-width: 899px) {
+  html.byu-admin .by-batch-bar {
+    gap: 8px;
+  }
+
+  html.byu-admin .by-batch-pick {
+    width: 100%;
+    height: 46px;
+    font-size: 15px;
+  }
+
+  html.byu-admin .by-batch-item {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  html.byu-admin .by-batch-thumb {
+    width: 64px;
+    height: 64px;
+  }
+
+  html.byu-admin .by-batch-fields {
+    flex: 1 1 calc(100% - 76px);
+  }
+
+  html.byu-admin .by-batch-input {
+    height: 42px;
+    font-size: 16px;
+  }
+
+  html.byu-admin .by-batch-tools {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  html.byu-admin .by-batch-tool {
+    height: 38px;
+    min-width: 44px;
+    font-size: 13px;
   }
 }
