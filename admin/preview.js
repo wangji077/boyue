@@ -212,7 +212,48 @@
     });
   }
 
+  /* 首页轮播预览：按后台顺序显示每张海报（手机竖图为主） */
+  var HeroPreview = createClass({
+    render: function () {
+      var props = this.props;
+      var data = entryData(props);
+      var slides = Array.isArray(data.slides) ? data.slides : [];
+      var linkLabel = {
+        'materials.html': '博粤优选', 'soft.html': '博粤家', 'doors.html': '博粤甄选',
+        'projects.html': '全案作品', 'about.html': '关于我们', 'contact.html': '联系我们'
+      };
+
+      return h('div', { className: 'by-preview' },
+        h('div', { className: 'by-preview-label' }, '首页轮播 · 页面效果预览'),
+        h('div', { className: 'by-browser' },
+          h('div', { className: 'by-browser-bar' },
+            h('span', { className: 'by-dots' }, h('i', {}), h('i', {}), h('i', {})),
+            h('span', { className: 'by-url' }, 'boyum.vip')
+          ),
+          h('div', { className: 'by-browser-body' },
+            h('div', { className: 'by-page-hero' },
+              h('span', { className: 'by-page-kicker' }, 'BOYUE'),
+              h('h1', {}, '首页轮播'),
+              h('p', { className: 'by-page-note' }, '按下方顺序播放；每张显示手机竖图，电脑端自动用横图')
+            ),
+            slides.length ? h('div', { className: 'by-catalog-grid' },
+              slides.map(function (s, i) {
+                var src = resolveImage(props, (s && s.image_mobile) || '');
+                var label = (s && linkLabel[s.link]) || (s && s.link) || '未设置跳转';
+                return h('div', { className: 'by-catalog-item', key: i, title: (s && s.alt_zh) || '' },
+                  src ? h('img', { src: src, alt: '', loading: 'lazy', onError: handleImgError })
+                      : h('div', { className: 'by-empty' }, '未上传图片')
+                );
+              })
+            ) : h('div', { className: 'by-empty by-empty--block' }, '还没有轮播图片，点右侧“+”添加')
+          )
+        )
+      );
+    }
+  });
+
   CMS.registerPreviewStyle('preview.css');
+  CMS.registerPreviewTemplate('hero', HeroPreview);
   CMS.registerPreviewTemplate('projects', ProjectPreview);
   CMS.registerPreviewTemplate('materials', catalogPreview('博粤优选'));
   CMS.registerPreviewTemplate('cabinet', catalogPreview('博粤家 · 全屋定制柜'));

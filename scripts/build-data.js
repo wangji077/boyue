@@ -140,6 +140,7 @@ const catalogHeader = [
 ].join('\n');
 
 const projectRuntime = fs.readFileSync(path.join(__dirname, 'projects-runtime.js'), 'utf8');
+const heroRuntime = fs.readFileSync(path.join(__dirname, 'hero-runtime.js'), 'utf8');
 
 fs.writeFileSync(
   path.join(jsDir, 'projects-data.js'),
@@ -153,4 +154,18 @@ fs.writeFileSync(
   'utf8'
 );
 
-console.log('Generated projects-data.js and catalog-data.js from simple CMS JSON.');
+/* 首页轮播：由 assets/data/hero.json 生成，拼接渲染运行时 */
+const hero = readJson('hero.json');
+const heroHeader = [
+  '/* 博粤美装 · 首页轮播数据',
+  ' * 本文件由 scripts/build-data.js 从 assets/data/hero.json 自动生成。',
+  ' * 请勿直接修改；请在网站后台 /admin/ 中编辑。',
+  ' */'
+].join('\n');
+fs.writeFileSync(
+  path.join(jsDir, 'hero-data.js'),
+  heroHeader + '\nwindow.HERO = ' + JSON.stringify(hero, null, 2) + ';\n\n' + heroRuntime,
+  'utf8'
+);
+
+console.log('Generated projects-data.js, catalog-data.js and hero-data.js from simple CMS JSON.');

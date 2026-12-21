@@ -11,6 +11,45 @@ media_folder: assets/img/uploads
 public_folder: assets/img/uploads
 
 collections:
+  - name: hero
+    label: 首页轮播
+    files:
+      - label: 轮播图片
+        name: hero
+        file: assets/data/hero.json
+        fields:
+          - label: 轮播图片
+            name: slides
+            widget: list
+            summary: '{{fields.alt_zh}}'
+            fields:
+              - label: 手机竖图（竖屏海报）
+                name: image_mobile
+                widget: image
+                hint: 手机竖屏显示，建议 941×1672 竖版 JPG
+              - label: 电脑横图（横屏海报）
+                name: image_pc
+                widget: image
+                hint: 电脑横屏显示，建议 1672×941 横版 JPG；不填则自动用手机图
+              - label: 点击跳转到（中文页面）
+                name: link
+                widget: select
+                options:
+                  - { label: 博粤优选, value: materials.html }
+                  - { label: 博粤家, value: soft.html }
+                  - { label: 博粤甄选, value: doors.html }
+                  - { label: 全案作品, value: projects.html }
+                  - { label: 关于我们, value: about.html }
+                  - { label: 联系我们, value: contact.html }
+                hint: 英文站会自动跳到对应英文页
+              - label: 图片说明（中文）
+                name: alt_zh
+                widget: string
+              - label: 图片说明（英文）
+                name: alt_en
+                widget: string
+            hint: 一张一张从上到下排列，就是官网轮播的播放顺序；最多建议 3–5 张
+
   - name: projects
     label: 全案作品
     folder: assets/data/projects

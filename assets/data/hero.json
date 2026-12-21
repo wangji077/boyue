@@ -1,0 +1,25 @@
+{
+  "slides": [
+    {
+      "link": "materials.html",
+      "alt_zh": "博粤优选 · 硬装选材",
+      "alt_en": "BOYUE Select · Hard Finishes Materials",
+      "image_mobile": "assets/img/hero-c1.jpg",
+      "image_pc": "assets/img/hero-pc1.jpg"
+    },
+    {
+      "link": "soft.html",
+      "alt_zh": "博粤家 · 软装",
+      "alt_en": "BOYUE Home · Soft Furnishings",
+      "image_mobile": "assets/img/hero-c2.jpg",
+      "image_pc": "assets/img/hero-pc2.jpg"
+    },
+    {
+      "link": "doors.html",
+      "alt_zh": "博粤甄选 · 门窗电器",
+      "alt_en": "BOYUE Select · Windows, Doors & Appliances",
+      "image_mobile": "assets/img/hero-c3.jpg",
+      "image_pc": "assets/img/hero-pc3.jpg"
+    }
+  ]
+}

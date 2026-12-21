@@ -16,6 +16,15 @@ function loadCatalog() {
   return scope.window.CATALOG;
 }
 
+function loadHero() {
+  const src = fs.readFileSync(path.join(root, 'assets', 'js', 'hero-data.js'), 'utf8');
+  const scope = { window: {} };
+  /* 运行时代码会访问 document.querySelector；校验时给一个最小桩即可 */
+  const fakeDocument = { querySelector: function () { return null; } };
+  new Function('window', 'document', src)(scope.window, fakeDocument);
+  return { data: scope.window.HERO, source: src };
+}
+
 function readJson(name) {
   return JSON.parse(fs.readFileSync(path.join(root, 'assets', 'data', name), 'utf8'));
 }
@@ -89,6 +98,20 @@ const cabinetPages = catalog.cabinets.reduce(function (sum, album) {
   return sum + album.groups.reduce(function (s, g) { return s + (g.pages || []).length; }, 0);
 }, 0);
 
+/* 首页轮播校验 */
+const hero = loadHero();
+if (!hero.data || !Array.isArray(hero.data.slides)) throw new Error('HERO.slides missing from hero-data.js');
+if (!/class="slide/.test(hero.source)) throw new Error('hero render runtime missing from hero-data.js');
+const heroJson = readJson('hero.json');
+if (hero.data.slides.length !== heroJson.slides.length) throw new Error('hero slides count mismatch');
+hero.data.slides.forEach(function (s, i) {
+  if (!s.image_mobile) throw new Error('hero slide ' + (i + 1) + ' has no mobile image');
+  const rel = String(s.image_mobile).replace(/^\.?\/+/, '');
+  if (!/^(https?:)?\/\//i.test(rel) && !fs.existsSync(path.join(root, rel))) {
+    console.warn('WARN: hero slide ' + (i + 1) + ' mobile image not found:', rel);
+  }
+});
+
 console.log('CMS data verified.');
 console.log('projects:', projects.length);
 console.log('materials albums:', catalog.materials.length);
@@ -96,3 +119,4 @@ console.log('cabinets albums:', catalog.cabinets.length);
 console.log('cabinets pages:', cabinetPages);
 console.log('doors albums:', catalog.doors.length);
 console.log('uploaded images in catalog:', uploadCount);
+console.log('hero slides:', hero.data.slides.length);
