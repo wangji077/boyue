@@ -604,7 +604,8 @@ html.byu-admin [class*="BackCollection"] {
   font-weight: 600;
 }
 
-html.byu-admin [class*="PublishedToolbarButton"] {
+html.byu-admin [class*="PublishedToolbarButton"],
+html.byu-admin [class*="PublishedButton"] {
   background: #f6efe4 !important;
   border: 1px solid var(--byu-line) !important;
   border-radius: 999px !important;
@@ -955,13 +956,26 @@ html.byu-admin [class*="ControlHint"] {
   }
 
   /* ---------- 编辑页：工具栏吸顶，编辑与预览上下排列 ---------- */
+  html.byu-admin [class*="AppMainContainer"] {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+
   html.byu-admin [class*="EditorContainer"] {
     position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
     height: auto !important;
     min-height: calc(100vh - 54px) !important;
     padding: 0 !important;
     display: flex !important;
     flex-direction: column !important;
+    box-sizing: border-box !important;
   }
 
   html.byu-admin [class*="ToolbarContainer"] {
@@ -986,22 +1000,34 @@ html.byu-admin [class*="ControlHint"] {
 
   html.byu-admin [class*="EditorContainer"] > div[class*="Editor"] {
     display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
     height: auto !important;
     min-height: 0 !important;
   }
 
   html.byu-admin [class*="StyledSplitPane"],
-  html.byu-admin .SplitPane {
+  html.byu-admin .SplitPane,
+  html.byu-admin [class*="StyledSplitPane"] > div {
     display: block !important;
     position: static !important;
     width: 100% !important;
+    min-width: 0 !important;
     height: auto !important;
     max-width: 100% !important;
+    flex-direction: column !important;
+    flex: none !important;
+    left: auto !important;
+    right: auto !important;
+    overflow: visible !important;
   }
 
-  html.byu-admin .SplitPane > .Pane {
+  html.byu-admin .SplitPane > .Pane,
+  html.byu-admin [class*="Pane1"],
+  html.byu-admin [class*="Pane2"] {
     position: static !important;
     width: 100% !important;
+    min-width: 0 !important;
     height: auto !important;
     max-width: 100% !important;
     overflow: visible !important;
