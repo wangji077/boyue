@@ -6,6 +6,40 @@
   <title>博粤美装 · 网站内容管理</title>
   <link rel="stylesheet" href="theme.css?v=1797841440">
   <script>
+    /* 兼容手机浏览器（微信 / 旧版 Android WebView）：
+     * 部分手机内核没有 crypto.randomUUID，Decap CMS 初始化会报
+     * "TypeError: crypto.randomUUID is not a function"，这里在 CMS 加载前补上。 */
+    (function () {
+      try {
+        var cryptoObj = window.crypto || window.msCrypto;
+        if (!cryptoObj) {
+          cryptoObj = {};
+          try { Object.defineProperty(window, 'crypto', { value: cryptoObj, configurable: true }); } catch (e) {}
+        }
+        if (typeof cryptoObj.randomUUID !== 'function') {
+          var uuid = function () {
+            var bytes = new Uint8Array(16);
+            if (typeof cryptoObj.getRandomValues === 'function') {
+              cryptoObj.getRandomValues(bytes);
+            } else {
+              for (var i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+            }
+            bytes[6] = (bytes[6] & 0x0f) | 0x40;
+            bytes[8] = (bytes[8] & 0x3f) | 0x80;
+            var hex = '';
+            for (var j = 0; j < 16; j++) hex += ('0' + bytes[j].toString(16)).slice(-2);
+            return hex.slice(0, 8) + '-' + hex.slice(8, 12) + '-' + hex.slice(12, 16) + '-' + hex.slice(16, 20) + '-' + hex.slice(20);
+          };
+          try {
+            Object.defineProperty(cryptoObj, 'randomUUID', { value: uuid, configurable: true });
+          } catch (e) {
+            cryptoObj.randomUUID = uuid;
+          }
+        }
+      } catch (err) {}
+    })();
+  </script>
+  <script>
     /* 首次升级到新版后台时默认切到网格卡片视图（能看到作品封面）；只执行一次，之后尊重用户自己的切换 */
     try {
       var byuViewKey = 'decap-cms.entries.viewStyle';
