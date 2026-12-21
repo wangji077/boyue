@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* 手机微信常缓存 http 旧链接；Turbo 登录要求来源 origin 与站点登记的 https 地址一致，
+       否则会报 "redirect_to_origin ... is not the admin URL"。这里在页面最开始强制切到 https。 */
+    if (location.protocol === 'http:' && location.hostname === 'boyum.vip') {
+      location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+    }
+  </script>
   <title>博粤美装 · 网站内容管理</title>
   <link rel="stylesheet" href="theme.css?v=1797841440">
   <script>
