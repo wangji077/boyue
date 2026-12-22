@@ -973,6 +973,16 @@ html.byu-admin .by-batch-input::placeholder {
   color: #a89a8a !important;
 }
 
+html.byu-admin .by-batch-image-path {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--byu-ink-2);
+}
+
 html.byu-admin .by-batch-tools {
   flex: none;
   display: flex;
