@@ -376,10 +376,11 @@
     var arr = toJS(value);
     if (!Array.isArray(arr)) return [];
     return arr.map(function (item) {
-      if (!item) return { _k: newKey(), image: '' };
-      if (typeof item === 'string') return { _k: newKey(), image: item };
-      return { _k: newKey(), image: item.image || '' };
-    });
+      if (!item) return null;
+      if (typeof item === 'string') return item ? { _k: newKey(), image: item } : null;
+      var image = item.image || '';
+      return image ? { _k: newKey(), image: image } : null;
+    }).filter(Boolean);
   }
 
   function sigImages(items) {
@@ -391,6 +392,15 @@
       var items = normalizeImages(this.props.value);
       this._lastEmitted = sigImages(items);
       return { items: items, busy: false, total: 0, done: 0, current: '', errors: [] };
+    },
+
+    componentDidMount: function () {
+      /* 旧版 list 控件留下的空图片项（{ image: '' }）会在草稿里占位置，
+         打开编辑页时自动写回清理后的列表，避免显示「无图 / 未上传图片」空行。 */
+      var raw = toJS(this.props.value);
+      if (Array.isArray(raw) && raw.length !== this.state.items.length) {
+        this.emit(this.state.items);
+      }
     },
 
     componentWillReceiveProps: function (nextProps) {
