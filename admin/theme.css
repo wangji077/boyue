@@ -475,6 +475,7 @@ html.byu-admin [class*="GridCardLink"] [class*="CardBody"]::before {
 /* 没有封面的文件集合卡片（博粤优选 / 博粤家 / 博粤甄选） */
 html.byu-admin [class*="GridCardLink"]:not([data-byu-has-cover="1"]) {
   aspect-ratio: auto;
+  height: 100%;
   min-height: 148px;
   background-image:
     linear-gradient(135deg, rgba(255, 255, 255, .92), rgba(245, 238, 227, .92)),
@@ -568,6 +569,56 @@ html.byu-admin [class*="ListCardLink"]::before {
 
 html.byu-admin [class*="ListCardLink"]:not([data-byu-cover])::before {
   background-image: linear-gradient(135deg, #efe6d8, #e2d3bc);
+}
+
+/* 分类卡片（由 theme.js 从文件集合的 groups 展开生成） */
+html.byu-admin [class*="GridCardLink"][data-byu-page-settings="1"]:not([data-byu-has-cover="1"]) {
+  aspect-ratio: 3 / 4;
+  min-height: 0;
+}
+
+html.byu-admin [class*="GridCardLink"][data-byu-page-settings="1"]:not([data-byu-has-cover="1"]) [class*="CardBody"] {
+  min-height: 0;
+  height: 100% !important;
+}
+
+html.byu-admin [class*="GridCardLink"][data-byu-page-settings="1"]:not([data-byu-has-cover="1"]) [class*="CardBody"]::before {
+  content: "页面设置";
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  color: var(--byu-gold-deep);
+}
+
+html.byu-admin .byu-group-link[data-byu-has-cover="1"] {
+  background-color: #e9e1d5 !important;
+}
+
+html.byu-admin .byu-group-link[data-byu-has-cover="1"] [class*="CardBody"]::before {
+  content: attr(data-byu-meta);
+}
+
+html.byu-admin .byu-group-card [class*="ListCardLink"] .byu-group-body,
+html.byu-admin .byu-group-card .byu-group-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+html.byu-admin .byu-group-list-meta {
+  font-size: 12px;
+  color: var(--byu-muted);
+}
+
+html.byu-admin [class*="ListItem-listControlItem"].byu-group-focus {
+  outline: 2px solid var(--byu-gold);
+  outline-offset: 2px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 6px rgba(176, 138, 87, .18);
+  transition: box-shadow .25s ease;
 }
 
 html.byu-admin [class*="ListCardTitle"] {
@@ -1398,5 +1449,12 @@ html.byu-admin .by-batch-tool--danger:hover:not(:disabled) {
     height: 38px;
     min-width: 44px;
     font-size: 13px;
+  }
+}
+
+@media (max-width: 899px) {
+  html.byu-admin [class*="GridCardLink"][data-byu-page-settings="1"]:not([data-byu-has-cover="1"]),
+  html.byu-admin [class*="GridCardLink"][data-byu-page-settings="1"]:not([data-byu-has-cover="1"]) [class*="CardBody"] {
+    min-height: 0;
   }
 }

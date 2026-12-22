@@ -38,6 +38,25 @@
   var projectCache = {};
   var pendingFetch = {};
 
+  /* 文件集合（官网三个单页栏目）对应的数据文件；后台列表页会把每个文件里的分类展开成卡片 */
+  var FILE_COLLECTIONS = {
+    materials: [
+      { file: 'materials.json', label: '硬装选材' }
+    ],
+    home: [
+      { file: 'cabinet.json', label: '全屋定制柜' },
+      { file: 'fabric.json', label: '布艺窗帘' },
+      { file: 'lighting.json', label: '灯具饰品' }
+    ],
+    doors: [
+      { file: 'doors.json', label: '门窗与浴室隔断' }
+    ]
+  };
+
+  var catalogCache = {};
+  var catalogPending = {};
+  var TARGET_KEY = 'byuTargetGroup';
+
   function loadProject(slug) {
     if (projectCache[slug]) return Promise.resolve(projectCache[slug]);
     if (pendingFetch[slug]) return pendingFetch[slug];
@@ -69,6 +88,100 @@
     try { return decodeURIComponent(m[1]); } catch (err) { return m[1]; }
   }
 
+  function dataUrl(rel) {
+    return siteAbs(rel);
+  }
+
+  function siteAbs(rel) {
+    return window.location.origin + '/' + String(rel || '').replace(/^\.?\/+/, '');
+  }
+
+  function loadCatalog(file) {
+    if (catalogCache[file]) return Promise.resolve(catalogCache[file]);
+    if (catalogPending[file]) return catalogPending[file];
+    catalogPending[file] = fetch(dataUrl('assets/data/' + file), { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        catalogCache[file] = data || {};
+        delete catalogPending[file];
+        return catalogCache[file];
+      })
+      .catch(function () {
+        catalogCache[file] = {};
+        delete catalogPending[file];
+        return {};
+      });
+    return catalogPending[file];
+  }
+
+  function isDirectRef(raw) {
+    return /^(https?:)?\/\//i.test(raw) || /^\/?assets\//i.test(raw) || /\.(jpe?g|png|webp|gif|avif)(\?.*)?$/i.test(raw);
+  }
+
+  function padPage(n) {
+    var num = parseInt(n, 10);
+    if (isNaN(num)) return '';
+    return num > 99 ? String(num) : ('0' + num).slice(-2);
+  }
+
+  /* 分类封面：与 preview.js 的 pageThumb 规则一致 */
+  function pageThumbUrl(ref, fallbackDir) {
+    var raw = String(ref || '').trim();
+    if (!raw) return '';
+    if (isDirectRef(raw)) {
+      if (/^(https?:|data:|blob:)/i.test(raw)) return raw;
+      return siteAbs(raw);
+    }
+    var folder = fallbackDir || '';
+    var num = raw;
+    var match = raw.match(/^(.*)\/(\d+)$/);
+    if (match) {
+      folder = match[1];
+      num = match[2];
+    } else if (!/^\d+$/.test(raw)) {
+      return '';
+    }
+    var padded = padPage(num);
+    if (!padded || !folder) return '';
+    return siteAbs('assets/img/catalog/' + folder + '/cat-' + padded + 't.webp');
+  }
+
+  function groupThumb(group, album) {
+    var uploads = Array.isArray(group && group.new_images) ? group.new_images : [];
+    for (var i = 0; i < uploads.length; i++) {
+      var img = uploads[i] && (uploads[i].image || (typeof uploads[i] === 'string' ? uploads[i] : ''));
+      if (img) return pageThumbUrl(img, album && album.dir);
+    }
+    var lines = String((group && group.pages_text) || '')
+      .split(/[\n,，]+/)
+      .map(function (s) { return s.trim(); })
+      .filter(Boolean);
+    for (var j = 0; j < lines.length; j++) {
+      var url = pageThumbUrl(lines[j], album && album.dir);
+      if (url) return url;
+    }
+    return '';
+  }
+
+  function countPages(group) {
+    var lines = String((group && group.pages_text) || '')
+      .split(/[\n,，]+/)
+      .map(function (s) { return s.trim(); })
+      .filter(Boolean);
+    var uploads = Array.isArray(group && group.new_images) ? group.new_images : [];
+    return lines.length + uploads.length;
+  }
+
+  function listCollection() {
+    var m = String(window.location.hash || '').match(/^#\/collections\/([^/?#]+)\/?(\?|$)/);
+    return m ? m[1] : '';
+  }
+
+  function editTarget() {
+    var m = String(window.location.hash || '').match(/^#\/collections\/([^/?#]+)\/entries\/([^/?#]+)/);
+    return m ? { col: m[1], file: m[2] } : null;
+  }
+
   var lastActiveHref = '';
 
   function decorateSidebar() {
@@ -97,6 +210,7 @@
   function decorateCards() {
     var links = document.querySelectorAll('a[class*="GridCardLink"], a[class*="ListCardLink"]');
     links.forEach(function (a) {
+      if (a.classList.contains('byu-group-link')) return;
       var href = a.getAttribute('href');
       var col = collectionOf(href);
       var slug = entrySlug(href);
@@ -137,6 +251,136 @@
     });
   }
 
+  /* 把文件集合里的每个小分类展开成一张卡片（视觉与「全案作品」卡片一致），
+   * 点击后直接进入该文件的编辑页并定位到对应分类。 */
+  function decorateGroupCards() {
+    var col = listCollection();
+    var specs = FILE_COLLECTIONS[col];
+    if (!specs) return;
+    var grid = document.querySelector('ul[class*="CardsGrid"]');
+    if (!grid) return;
+    var isGrid = !!grid.querySelector('[class*="GridCard"]');
+    var isList = !!grid.querySelector('[class*="ListCard"]');
+    if (!isGrid && !isList) return;
+
+    var links = Array.prototype.slice.call(grid.querySelectorAll('a[class*="GridCardLink"], a[class*="ListCardLink"]'));
+    links.forEach(function (a) {
+      var h2 = a.querySelector('h2');
+      var title = h2 ? String(h2.textContent || '').trim() : '';
+      var spec = null;
+      for (var s = 0; s < specs.length; s++) {
+        if (specs[s].label === title || specs[s].file.replace(/\.json$/, '') === title) {
+          spec = specs[s];
+          break;
+        }
+      }
+      if (!spec) return;
+      var cleanFile = spec.file.replace(/[^a-z0-9_-]/gi, '');
+      if (grid.querySelector('[data-byu-group-file="' + cleanFile + '"]')) return;
+
+      var editHref = a.getAttribute('href');
+      if (!editHref) return;
+      a.setAttribute('data-byu-page-settings', '1');
+
+      loadCatalog(spec.file).then(function (album) {
+        if (!grid.isConnected || !editHref) return;
+        if (grid.querySelector('[data-byu-group-file="' + cleanFile + '"]')) return;
+        var groups = Array.isArray(album && album.groups) ? album.groups : [];
+        if (!groups.length) return;
+
+        /* 先清掉同文件旧卡片，避免重渲染后重复追加 */
+        Array.prototype.slice.call(grid.querySelectorAll('[data-byu-group-file="' + cleanFile + '"]'))
+          .forEach(function (el) { el.remove(); });
+
+        var frag = document.createDocumentFragment();
+        groups.forEach(function (group) {
+          var zh = group.zh || group.en || group.id || '未命名分类';
+          var count = countPages(group);
+          var thumb = groupThumb(group, album);
+          var meta = (spec.label ? spec.label + ' · ' : '') + count + ' 张';
+
+          var li = document.createElement('li');
+          li.className = isGrid ? 'byu-group-card GridCard' : 'byu-group-card ListCard';
+          li.setAttribute('data-byu-group-card', '1');
+          li.setAttribute('data-byu-group-file', cleanFile);
+
+          var link = document.createElement('a');
+          link.className = isGrid ? 'byu-group-link GridCardLink' : 'byu-group-link ListCardLink';
+          link.setAttribute('href', editHref);
+          if (thumb) {
+            link.setAttribute('data-byu-has-cover', '1');
+            link.style.setProperty('--byu-cover', 'url("' + thumb + '")');
+          }
+          link.setAttribute('data-byu-meta', meta);
+
+          var body = document.createElement('div');
+          body.className = isGrid ? 'byu-group-body CardBody' : 'byu-group-body ListCardBody';
+          body.setAttribute('data-byu-meta', meta);
+          var heading = document.createElement('div');
+          heading.className = isGrid ? 'byu-group-heading CardHeading' : 'byu-group-heading';
+          var h = document.createElement('h2');
+          h.textContent = zh;
+          if (!isGrid) h.className = 'ListCardTitle';
+          heading.appendChild(h);
+          body.appendChild(heading);
+          if (!isGrid) {
+            var metaSpan = document.createElement('span');
+            metaSpan.className = 'byu-group-list-meta';
+            metaSpan.textContent = meta;
+            body.appendChild(metaSpan);
+          }
+          link.appendChild(body);
+
+          link.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            try {
+              sessionStorage.setItem(TARGET_KEY, JSON.stringify({
+                col: col,
+                file: spec.file,
+                zh: group.zh || '',
+                id: group.id || ''
+              }));
+            } catch (err) {}
+            window.location.hash = String(editHref).replace(/^.*#/, '#');
+          });
+
+          li.appendChild(link);
+          frag.appendChild(li);
+        });
+        grid.appendChild(frag);
+      });
+    });
+  }
+
+  /* 从分类卡片进入编辑页后，自动展开并滚动到对应分类，短暂高亮提示 */
+  function focusTargetGroup() {
+    var target = editTarget();
+    if (!target) return;
+    var raw = null;
+    try { raw = JSON.parse(sessionStorage.getItem(TARGET_KEY) || 'null'); } catch (err) {}
+    if (!raw || raw.col !== target.col ||
+        String(raw.file || '').replace(/\.json$/i, '') !== String(target.file || '').replace(/\.json$/i, '')) return;
+
+    var items = Array.prototype.slice.call(document.querySelectorAll('[class*="ListItem-listControlItem"]'));
+    var found = null;
+    for (var i = 0; i < items.length; i++) {
+      var label = items[i].querySelector('[class*="NestedObjectLabel"]');
+      var txt = label ? String(label.textContent || '').trim() : '';
+      if (raw.zh && txt === raw.zh) { found = items[i]; break; }
+    }
+    if (!found) return;
+
+    if (!found.querySelector('input')) {
+      var btn = found.querySelector('button[class*="TopBarButton"]');
+      if (btn) btn.click();
+    }
+    found.classList.add('byu-group-focus');
+    found.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    try { sessionStorage.removeItem(TARGET_KEY); } catch (err) {}
+    setTimeout(function () { found.classList.remove('byu-group-focus'); }, 2600);
+  }
+
   var scheduled = false;
   function schedule() {
     if (scheduled) return;
@@ -146,6 +390,8 @@
       try {
         decorateSidebar();
         decorateCards();
+        decorateGroupCards();
+        focusTargetGroup();
       } catch (err) {}
     });
   }
