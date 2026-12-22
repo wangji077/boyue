@@ -571,7 +571,49 @@ html.byu-admin [class*="ListCardLink"]:not([data-byu-cover])::before {
   background-image: linear-gradient(135deg, #efe6d8, #e2d3bc);
 }
 
+/* 新建分类入口 */
+html.byu-admin .byu-new-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+}
+
+html.byu-admin .byu-new-group-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--byu-line);
+  background: #fffdf9;
+  color: var(--byu-gold-deep);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(74, 58, 38, .05);
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+html.byu-admin .byu-new-group-btn:hover {
+  background: linear-gradient(135deg, #c9a46f, #a67f4e);
+  color: #fff;
+  border-color: transparent;
+  transform: translateY(-1px);
+}
+
 /* 分类卡片（由 theme.js 从文件集合的 groups 展开生成） */
+html.byu-admin .byu-group-link:not([data-byu-has-cover="1"]) [class*="CardBody"]::before {
+  content: attr(data-byu-meta);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--byu-gold-deep);
+}
+
 html.byu-admin [class*="GridCardLink"][data-byu-page-settings="1"]:not([data-byu-has-cover="1"]) {
   aspect-ratio: 3 / 4;
   min-height: 0;
@@ -1456,5 +1498,13 @@ html.byu-admin .by-batch-tool--danger:hover:not(:disabled) {
   html.byu-admin [class*="GridCardLink"][data-byu-page-settings="1"]:not([data-byu-has-cover="1"]),
   html.byu-admin [class*="GridCardLink"][data-byu-page-settings="1"]:not([data-byu-has-cover="1"]) [class*="CardBody"] {
     min-height: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  html.byu-admin .byu-new-group-btn {
+    width: 100%;
+    height: 44px;
+    font-size: 14px;
   }
 }

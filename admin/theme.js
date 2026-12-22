@@ -56,6 +56,16 @@
   var catalogCache = {};
   var catalogPending = {};
   var TARGET_KEY = 'byuTargetGroup';
+  var NEW_GROUP_KEY = 'byuNewGroup';
+
+  /* 从编辑页返回列表页时清掉分类数据缓存，保证刚新建 / 改过的分类立即出现在卡片里 */
+  window.addEventListener('hashchange', function () {
+    var col = listCollection();
+    if (col && FILE_COLLECTIONS[col]) {
+      catalogCache = {};
+      catalogPending = {};
+    }
+  });
 
   function loadProject(slug) {
     if (projectCache[slug]) return Promise.resolve(projectCache[slug]);
@@ -264,6 +274,7 @@
     if (!isGrid && !isList) return;
 
     var links = Array.prototype.slice.call(grid.querySelectorAll('a[class*="GridCardLink"], a[class*="ListCardLink"]'));
+    var editHrefs = {};
     links.forEach(function (a) {
       var h2 = a.querySelector('h2');
       var title = h2 ? String(h2.textContent || '').trim() : '';
@@ -280,6 +291,7 @@
 
       var editHref = a.getAttribute('href');
       if (!editHref) return;
+      editHrefs[spec.file] = editHref;
       a.setAttribute('data-byu-page-settings', '1');
 
       loadCatalog(spec.file).then(function (album) {
@@ -351,12 +363,66 @@
         grid.appendChild(frag);
       });
     });
+
+    /* 「新建分类」入口：每个文件一个按钮，点后进入该文件的编辑页并自动新增一个分类 */
+    var bar = grid.parentNode ? grid.parentNode.querySelector('.byu-new-groups') : null;
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.className = 'byu-new-groups';
+      if (grid.parentNode) grid.parentNode.insertBefore(bar, grid);
+    }
+    if (bar && !bar.getAttribute('data-byu-for')) {
+      specs.forEach(function (spec) {
+        var href = editHrefs[spec.file];
+        if (!href) return;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'byu-new-group-btn';
+        btn.textContent = '＋ 新建分类 · ' + spec.label;
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          try {
+            sessionStorage.setItem(NEW_GROUP_KEY, JSON.stringify({ col: col, file: spec.file }));
+          } catch (err) {}
+          window.location.hash = String(href).replace(/^.*#/, '#');
+        });
+        bar.appendChild(btn);
+      });
+      bar.setAttribute('data-byu-for', col);
+    }
   }
 
   /* 从分类卡片进入编辑页后，自动展开并滚动到对应分类，短暂高亮提示 */
   function focusTargetGroup() {
     var target = editTarget();
     if (!target) return;
+
+    /* 从「＋ 新建分类」按钮进来：自动点一次「新增分类列表」，并定位到刚加出来的空分类 */
+    var pendingNew = null;
+    try { pendingNew = JSON.parse(sessionStorage.getItem(NEW_GROUP_KEY) || 'null'); } catch (err) {}
+    if (pendingNew && pendingNew.col === target.col &&
+        String(pendingNew.file || '').replace(/\.json$/i, '') === String(target.file || '').replace(/\.json$/i, '')) {
+      var addBtns = Array.prototype.slice.call(document.querySelectorAll('button[class*="AddButton"]'));
+      var addBtn = null;
+      for (var a = 0; a < addBtns.length; a++) {
+        if (String(addBtns[a].innerText || '').trim().indexOf('新增分类列表') === 0) { addBtn = addBtns[a]; break; }
+      }
+      if (addBtn) {
+        addBtn.click();
+        try { sessionStorage.removeItem(NEW_GROUP_KEY); } catch (err) {}
+        setTimeout(function () {
+          var fresh = document.querySelectorAll('[class*="ListItem-listControlItem"]');
+          var last = fresh[fresh.length - 1];
+          if (!last) return;
+          last.classList.add('byu-group-focus');
+          last.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          setTimeout(function () { last.classList.remove('byu-group-focus'); }, 3000);
+        }, 500);
+      }
+      return;
+    }
+
     var raw = null;
     try { raw = JSON.parse(sessionStorage.getItem(TARGET_KEY) || 'null'); } catch (err) {}
     if (!raw || raw.col !== target.col ||
